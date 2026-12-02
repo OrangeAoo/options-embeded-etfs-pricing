@@ -1,3 +1,0 @@
-as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
-2026-11-20,PLTR US L1826C200000 Equity,2026-12-18,200,Call,57.45258331298828,0.5745258331298828,2026-11-20,American,PLTR,PLTR US Equity,ivol(mid),option_chain_tab
-2026-11-20,PLTR US A1527C220000 Equity,2027-01-15,220,Call,53.32557678222656,0.5332557678222656,2026-11-20,American,PLTR,PLTR US Equity,ivol(mid),option_chain_tab

@@ -1,4 +1,0 @@
-as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
-2026-11-20,FANG US L1826C210000 Equity,2026-12-18,210,Call,35.61542892456055,0.3561542892456055,2026-11-20,American,FANG,FANG US Equity,ivol(mid),option_chain_tab
-2026-11-20,FANG US A1527C200000 Equity,2027-01-15,200,Call,35.00666809082031,0.35006668090820314,2026-11-20,American,FANG,FANG US Equity,ivol(mid),option_chain_tab
-2026-11-20,FANG US A1527C210000 Equity,2027-01-15,210,Call,35.05501937866211,0.3505501937866211,2026-11-20,American,FANG,FANG US Equity,ivol(mid),option_chain_tab

@@ -1,3 +1,0 @@
-as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
-2026-11-20,HCA US L1826C520000 Equity,2026-12-18,520,Call,32.19830322265625,0.3219830322265625,2026-11-20,American,HCA,HCA US Equity,ivol(mid),option_chain_tab
-2026-11-20,HCA US A1527C540000 Equity,2027-01-15,540,Call,30.47705841064453,0.3047705841064453,2026-11-20,American,HCA,HCA US Equity,ivol(mid),option_chain_tab

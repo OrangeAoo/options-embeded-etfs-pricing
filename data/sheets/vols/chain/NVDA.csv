@@ -1,2 +1,0 @@
-as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
-2026-11-20,NVDA US L1826C165000 Equity,2026-12-18,165,Call,65.54788208007812,0.6554788208007812,2026-11-20,American,NVDA,NVDA US Equity,ivol(mid),option_chain_tab

@@ -1,2 +1,0 @@
-as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
-2026-11-20,UBER US L1826D800000 Equity,2026-12-18,80,Call,40.37631607055664,0.4037631607055664,2026-11-20,American,UBER,UBER US Equity,ivol(mid),option_chain_tab

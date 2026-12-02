@@ -1,3 +1,0 @@
-as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
-2026-11-20,MSFT US L1826C560000 Equity,2026-12-18,560,Call,32.72738265991211,0.3272738265991211,2026-11-20,American,MSFT,MSFT US Equity,ivol(mid),option_chain_tab
-2026-11-20,MSFT US A1527C600000 Equity,2027-01-15,600,Call,30.342315673828125,0.30342315673828124,2026-11-20,American,MSFT,MSFT US Equity,ivol(mid),option_chain_tab

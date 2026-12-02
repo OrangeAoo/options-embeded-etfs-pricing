@@ -1,0 +1,161 @@
+fund_ticker,source_as_of,underlying,put_call,strike,expiration,instrument_id,signed_fund_contracts,source_url,capture_note
+FAPR,2026-10-16,SPY,C,7.10,2027-04-16,4SPY 270416C00007100,17785,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAPR,First Trust issuer holdings page
+FAPR,2026-10-16,SPY,P,710.14,2027-04-16,4SPY 270416P00710140,17785,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAPR,First Trust issuer holdings page
+FAPR,2026-10-16,SPY,P,639.13,2027-04-16,4SPY 270416P00639130,-17785,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAPR,First Trust issuer holdings page
+FAPR,2026-10-16,SPY,C,817.80,2027-04-16,4SPY 270416C00817800,-17785,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAPR,First Trust issuer holdings page
+FAUG,2026-11-19,SPY,C,7.66,2027-08-20,4SPY 270820C00007660,19028,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAUG,First Trust issuer holdings page
+FAUG,2026-11-19,SPY,P,765.72,2027-08-20,4SPY 270820P00765720,19028,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAUG,First Trust issuer holdings page
+FAUG,2026-11-19,SPY,C,897.19,2027-08-20,4SPY 270820C00897190,-19028,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAUG,First Trust issuer holdings page
+FAUG,2026-11-19,SPY,P,689.15,2027-08-20,4SPY 270820P00689150,-19028,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FAUG,First Trust issuer holdings page
+FDEC,2026-11-20,SPY,C,6.81,2026-12-18,4SPY 261218C00006810,17988,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FDEC,First Trust issuer holdings page
+FDEC,2026-11-20,SPY,P,680.59,2026-12-18,4SPY 261218P00680590,17988,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FDEC,First Trust issuer holdings page
+FDEC,2026-11-20,SPY,C,780.98,2026-12-18,4SPY 261218C00780980,-17988,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FDEC,First Trust issuer holdings page
+FDEC,2026-11-20,SPY,P,612.53,2026-12-18,4SPY 261218P00612530,-17988,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FDEC,First Trust issuer holdings page
+FFEB,2026-10-23,SPY,C,6.89,2027-02-19,4SPY 270219C00006890,18523,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FFEB,First Trust issuer holdings page
+FFEB,2026-10-23,SPY,P,689.43,2027-02-19,4SPY 270219P00689430,18523,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FFEB,First Trust issuer holdings page
+FFEB,2026-10-23,SPY,P,620.49,2027-02-19,4SPY 270219P00620490,-18523,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FFEB,First Trust issuer holdings page
+FFEB,2026-10-23,SPY,C,792.91,2027-02-19,4SPY 270219C00792910,-18523,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FFEB,First Trust issuer holdings page
+FJAN,2026-10-16,SPY,C,6.92,2027-01-15,4SPY 270115C00006920,19685,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJAN,First Trust issuer holdings page
+FJAN,2026-10-16,SPY,P,691.66,2027-01-15,4SPY 270115P00691660,19685,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJAN,First Trust issuer holdings page
+FJAN,2026-10-16,SPY,P,622.49,2027-01-15,4SPY 270115P00622490,-19685,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJAN,First Trust issuer holdings page
+FJAN,2026-10-16,SPY,C,792.16,2027-01-15,4SPY 270115C00792160,-19685,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJAN,First Trust issuer holdings page
+FJUL,2026-10-26,SPY,C,7.43,2027-07-16,4SPY 270716C00007430,18538,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJUL,First Trust issuer holdings page
+FJUL,2026-10-26,SPY,P,743.29,2027-07-16,4SPY 270716P00743290,18538,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJUL,First Trust issuer holdings page
+FJUL,2026-10-26,SPY,C,868.31,2027-07-16,4SPY 270716C00868310,-18538,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJUL,First Trust issuer holdings page
+FJUL,2026-10-26,SPY,P,668.96,2027-07-16,4SPY 270716P00668960,-18538,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJUL,First Trust issuer holdings page
+FJUN,2026-10-16,SPY,C,7.47,2027-06-17,4SPY 270617C00007470,18721,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJUN,First Trust issuer holdings page
+FJUN,2026-10-16,SPY,P,746.74,2027-06-17,4SPY 270617P00746740,18721,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJUN,First Trust issuer holdings page
+FJUN,2026-10-16,SPY,C,869.58,2027-06-17,4SPY 270617C00869580,-18721,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJUN,First Trust issuer holdings page
+FJUN,2026-10-16,SPY,P,672.07,2027-06-17,4SPY 270617P00672070,-18721,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FJUN,First Trust issuer holdings page
+FMAR,2026-11-19,SPY,C,6.49,2027-03-19,4SPY 270319C00006490,17060,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMAR,First Trust issuer holdings page
+FMAR,2026-11-19,SPY,P,648.57,2027-03-19,4SPY 270319P00648570,17060,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMAR,First Trust issuer holdings page
+FMAR,2026-11-19,SPY,P,583.71,2027-03-19,4SPY 270319P00583710,-17060,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMAR,First Trust issuer holdings page
+FMAR,2026-11-19,SPY,C,759.93,2027-03-19,4SPY 270319C00759930,-17060,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMAR,First Trust issuer holdings page
+FMAY,2026-11-13,SPY,C,7.39,2027-05-21,4SPY 270521C00007390,19563,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMAY,First Trust issuer holdings page
+FMAY,2026-11-13,SPY,P,739.17,2027-05-21,4SPY 270521P00739170,19563,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMAY,First Trust issuer holdings page
+FMAY,2026-11-13,SPY,C,865.49,2027-05-21,4SPY 270521C00865490,-19563,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMAY,First Trust issuer holdings page
+FMAY,2026-11-13,SPY,P,665.25,2027-05-21,4SPY 270521P00665250,-19563,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FMAY,First Trust issuer holdings page
+FOCT,2026-11-06,SPY,C,7.63,2027-10-15,4SPY 271015C00007630,16997,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FOCT,First Trust issuer holdings page
+FOCT,2026-11-06,SPY,P,763.25,2027-10-15,4SPY 271015P00763250,16997,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FOCT,First Trust issuer holdings page
+FOCT,2026-11-06,SPY,C,894.53,2027-10-15,4SPY 271015C00894530,-16997,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FOCT,First Trust issuer holdings page
+FOCT,2026-11-06,SPY,P,686.93,2027-10-15,4SPY 271015P00686930,-16997,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FOCT,First Trust issuer holdings page
+FSEP,2026-11-18,SPY,C,7.62,2027-09-17,4SPY 270917C00007620,19015,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FSEP,First Trust issuer holdings page
+FSEP,2026-11-18,SPY,P,761.69,2027-09-17,4SPY 270917P00761690,19015,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FSEP,First Trust issuer holdings page
+FSEP,2026-11-18,SPY,C,888.74,2027-09-17,4SPY 270917C00888740,-19015,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FSEP,First Trust issuer holdings page
+FSEP,2026-11-18,SPY,P,685.52,2027-09-17,4SPY 270917P00685520,-19015,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FSEP,First Trust issuer holdings page
+DAPR,2026-10-23,SPY,C,7.09,2027-04-16,4SPY 270416C00007090,4502,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DAPR,First Trust issuer holdings page
+DAPR,2026-10-23,SPY,P,674.63,2027-04-16,4SPY 270416P00674630,4502,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DAPR,First Trust issuer holdings page
+DAPR,2026-10-23,SPY,P,497.10,2027-04-16,4SPY 270416P00497100,-4502,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DAPR,First Trust issuer holdings page
+DAPR,2026-10-23,SPY,C,795.64,2027-04-16,4SPY 270416C00795640,-4502,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DAPR,First Trust issuer holdings page
+DAUG,2026-10-30,SPY,C,7.65,2027-08-20,4SPY 270820C00007650,5834,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DAUG,First Trust issuer holdings page
+DAUG,2026-10-30,SPY,P,727.43,2027-08-20,4SPY 270820P00727430,5834,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DAUG,First Trust issuer holdings page
+DAUG,2026-10-30,SPY,P,536,2027-08-20,4SPY 270820P00536000,-5834,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DAUG,First Trust issuer holdings page
+DAUG,2026-10-30,SPY,C,871.16,2027-08-20,4SPY 270820C00871160,-5834,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DAUG,First Trust issuer holdings page
+DDEC,2026-11-23,SPY,C,6.80,2026-12-18,4SPY 261218C00006800,5993,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DDEC,First Trust issuer holdings page
+DDEC,2026-11-23,SPY,P,646.56,2026-12-18,4SPY 261218P00646560,5993,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DDEC,First Trust issuer holdings page
+DDEC,2026-11-23,SPY,P,476.41,2026-12-18,4SPY 261218P00476410,-5993,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DDEC,First Trust issuer holdings page
+DDEC,2026-11-23,SPY,C,761.99,2026-12-18,4SPY 261218C00761990,-5993,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DDEC,First Trust issuer holdings page
+DFEB,2026-10-01,SPY,C,6.88,2027-02-19,4SPY 270219C00006880,6109,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DFEB,First Trust issuer holdings page
+DFEB,2026-10-01,SPY,P,654.96,2027-02-19,4SPY 270219P00654960,6109,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DFEB,First Trust issuer holdings page
+DFEB,2026-10-01,SPY,P,482.60,2027-02-19,4SPY 270219P00482600,-6109,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DFEB,First Trust issuer holdings page
+DFEB,2026-10-01,SPY,C,771.27,2027-02-19,4SPY 270219C00771270,-6109,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DFEB,First Trust issuer holdings page
+DJAN,2026-10-23,SPY,C,6.91,2027-01-15,4SPY 270115C00006910,6218,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJAN,First Trust issuer holdings page
+DJAN,2026-10-23,SPY,P,657.08,2027-01-15,4SPY 270115P00657080,6218,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJAN,First Trust issuer holdings page
+DJAN,2026-10-23,SPY,P,484.16,2027-01-15,4SPY 270115P00484160,-6218,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJAN,First Trust issuer holdings page
+DJAN,2026-10-23,SPY,C,772.10,2027-01-15,4SPY 270115C00772100,-6218,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJAN,First Trust issuer holdings page
+DJUL,2026-10-23,SPY,C,7.42,2027-07-16,4SPY 270716C00007420,6481,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJUL,First Trust issuer holdings page
+DJUL,2026-10-23,SPY,P,706.13,2027-07-16,4SPY 270716P00706130,6481,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJUL,First Trust issuer holdings page
+DJUL,2026-10-23,SPY,P,520.30,2027-07-16,4SPY 270716P00520300,-6481,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJUL,First Trust issuer holdings page
+DJUL,2026-10-23,SPY,C,844.38,2027-07-16,4SPY 270716C00844380,-6481,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJUL,First Trust issuer holdings page
+DJUN,2026-10-02,SPY,C,7.46,2027-06-17,4SPY 270617C00007460,4795,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJUN,First Trust issuer holdings page
+DJUN,2026-10-02,SPY,P,709.40,2027-06-17,4SPY 270617P00709400,4795,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJUN,First Trust issuer holdings page
+DJUN,2026-10-02,SPY,P,522.72,2027-06-17,4SPY 270617P00522720,-4795,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJUN,First Trust issuer holdings page
+DJUN,2026-10-02,SPY,C,848.30,2027-06-17,4SPY 270617C00848300,-4795,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DJUN,First Trust issuer holdings page
+DMAR,2026-08-31,SPY,C,6.48,2027-03-19,4SPY 270319C00006480,6647,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DMAR,First Trust issuer holdings page
+DMAR,2026-08-31,SPY,P,616.14,2027-03-19,4SPY 270319P00616140,6647,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DMAR,First Trust issuer holdings page
+DMAR,2026-08-31,SPY,P,454,2027-03-19,4SPY 270319P00454000,-6647,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DMAR,First Trust issuer holdings page
+DMAR,2026-08-31,SPY,C,733.34,2027-03-19,4SPY 270319C00733340,-6647,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DMAR,First Trust issuer holdings page
+DMAY,2026-11-13,SPY,C,7.38,2027-05-21,4SPY 270521C00007380,5167,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Print=Y&Ticker=DMAY,First Trust search-index snapshot captured 2026-11-30; issuer URL is dynamic
+DMAY,2026-11-13,SPY,P,702.21,2027-05-21,4SPY 270521P00702210,5167,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Print=Y&Ticker=DMAY,First Trust search-index snapshot captured 2026-11-30; issuer URL is dynamic
+DMAY,2026-11-13,SPY,P,517.42,2027-05-21,4SPY 270521P00517420,-5167,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Print=Y&Ticker=DMAY,First Trust search-index snapshot captured 2026-11-30; issuer URL is dynamic
+DMAY,2026-11-13,SPY,C,839.40,2027-05-21,4SPY 270521C00839400,-5167,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Print=Y&Ticker=DMAY,First Trust search-index snapshot captured 2026-11-30; issuer URL is dynamic
+DOCT,2026-11-24,SPY,C,7.56,2027-10-15,4SPY 271015C00007560,5929,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DOCT,First Trust issuer holdings page
+DOCT,2026-11-24,SPY,P,725.09,2027-10-15,4SPY 271015P00725090,5929,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DOCT,First Trust issuer holdings page
+DOCT,2026-11-24,SPY,C,871.48,2027-10-15,4SPY 271015C00871480,-5929,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DOCT,First Trust issuer holdings page
+DOCT,2026-11-24,SPY,P,534.28,2027-10-15,4SPY 271015P00534280,-5929,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DOCT,First Trust issuer holdings page
+DSEP,2026-11-23,SPY,C,7.54,2027-09-17,4SPY 270917C00007540,5681,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DSEP,First Trust issuer holdings page
+DSEP,2026-11-23,SPY,P,723.61,2027-09-17,4SPY 270917P00723610,5681,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DSEP,First Trust issuer holdings page
+DSEP,2026-11-23,SPY,C,872.59,2027-09-17,4SPY 270917C00872590,-5681,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DSEP,First Trust issuer holdings page
+DSEP,2026-11-23,SPY,P,533.18,2027-09-17,4SPY 270917P00533180,-5681,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=DSEP,First Trust issuer holdings page
+DNOV,2026-10-01,SPY,C,6.58,2026-11-20,4SPY 261120C00006580,5555,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Print=Y&Ticker=DNOV,Pre-roll November 2026 outcome
+DNOV,2026-10-01,SPY,P,626.08,2026-11-20,4SPY 261120P00626080,5555,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Print=Y&Ticker=DNOV,Pre-roll November 2026 outcome
+DNOV,2026-10-01,SPY,P,461.32,2026-11-20,4SPY 261120P00461320,-5555,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Print=Y&Ticker=DNOV,Pre-roll November 2026 outcome
+DNOV,2026-10-01,SPY,C,744.24,2026-11-20,4SPY 261120C00744240,-5555,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Print=Y&Ticker=DNOV,Pre-roll November 2026 outcome
+KNG,2026-11-25,MDT,C,100,2026-12-18,MDT 261218C00100000,-926,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,SJM,C,135,2026-12-18,SJM 261218C00135000,-674,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,WST,C,390,2026-12-18,WST 261218C00390000,-219,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,AOS,C,65,2026-12-18,AOS 261218C00065000,-1,short,Post-roll December calls
+KNG,2026-11-25,ABT,C,105,2026-12-18,ABT 261218C00105000,-857,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,ABBV,C,290,2026-12-18,ABBV 261218C00290000,-303,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,AFL,C,125,2026-12-18,AFL 261218C00125000,-717,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,APD,C,300,2026-12-18,APD 261218C00300000,-285,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,ALB,C,80,2026-12-18,ALB 261218C00080000,-912,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,ADM,C,67.50,2026-12-18,ADM 261218C00067500,-1,short,Post-roll December calls
+KNG,2026-11-25,ATO,C,170,2026-12-18,ATO 261218C00170000,-516,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,BDX,C,220,2026-12-18,BDX 261218C00220000,-443,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,BFB,C,30,2026-12-18,BFB 261218C00030000,-3,short,Post-roll December calls
+KNG,2026-11-25,CAT,C,510,2026-12-18,CAT 261218C00510000,-116,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,CVX,C,210,2026-12-18,CVX 261218C00210000,-380,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,CB,C,375,2026-12-18,CB 261218C00375000,-243,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,CHD,C,110,2026-12-18,CHD 261218C00110000,-821,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,CINF,C,190,2026-12-18,CINF 261218C00190000,-496,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,CTAS,C,220,2026-12-18,CTAS 261218C00220000,-391,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,CL,C,100,2026-12-18,CL 261218C00100000,-922,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,ED,C,120,2026-12-18,ED 261218C00120000,-770,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,ECL,C,300,2026-12-18,ECL 261218C00300000,-299,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,ESS,C,270,2026-12-18,ESS 261218C00270000,-314,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,ES,C,70,2026-12-18,ES 261218C00070000,-1,short,Post-roll December calls
+KNG,2026-11-25,EXPD,C,195,2026-12-18,EXPD 261218C00195000,-437,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,XOM,C,160,2026-12-18,XOM 261218C00160000,-484,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,FAST,C,50,2026-12-18,FAST 261218C00050000,-1,short,Post-roll December calls
+KNG,2026-11-25,FRT,C,110,2026-12-18,FRT 261218C00110000,-815,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,BEN,C,32,2026-12-18,BEN 261218C00032000,-2,short,Post-roll December calls
+KNG,2026-11-25,GPC,C,120,2026-12-18,GPC 261218C00120000,-690,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,HRL,C,24,2026-12-18,HRL 261218C00024000,-4,short,Post-roll December calls
+KNG,2026-11-25,ITW,C,280,2026-12-18,ITW 261218C00280000,-311,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,JNJ,C,270,2026-12-18,JNJ 261218C00270000,-334,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,KMB,C,110,2026-12-18,KMB 261218C00110000,-808,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,LIN,C,505,2026-12-18,LIN 261218C00505000,-172,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,MKC,C,50,2026-12-18,MKC 261218C00050000,-1,short,Post-roll December calls
+KNG,2026-11-25,MCD,C,275,2026-12-18,MCD 261218C00275000,-350,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,NEE,C,85,2026-12-18,NEE 261218C00085000,-1,short,Post-roll December calls
+KNG,2026-11-25,NDSN,C,310,2026-12-18,NDSN 261218C00310000,-260,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,NUE,C,240,2026-12-18,NUE 261218C00240000,-326,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,PEP,C,140,2026-12-18,PEP 261218C00140000,-640,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,PPG,C,120,2026-12-18,PPG 261218C00120000,-782,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,O,C,57.50,2026-12-18,O 261218C00057500,-1,short,Post-roll December calls
+KNG,2026-11-25,SWK,C,105,2026-12-18,SWK 261218C00105000,-903,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,SYY,C,80,2026-12-18,SYY 261218C00080000,-1,short,Post-roll December calls
+KNG,2026-11-25,TROW,C,100,2026-12-18,TROW 261218C00100000,-834,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,KO,C,97.50,2026-12-18,KO 261218C00097500,-930,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,PG,C,170,2026-12-18,PG 261218C00170000,-549,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,GWW,C,1370,2026-12-18,GWW 261218C01370000,-64,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,WMT,C,130,2026-12-18,WMT 261218C00130000,-731,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,AMCR,C,43,2026-12-18,AMCR 261218C00043000,-1,short,Post-roll December calls
+KNG,2026-11-25,ADP,C,300,2026-12-18,ADP 261218C00300000,-293,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,BRO,C,75,2026-12-18,BRO 261218C00075000,-1,short,Post-roll December calls
+KNG,2026-11-25,CHRW,C,135,2026-12-18,CHRW 261218C00135000,-611,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,CAH,C,270,2026-12-18,CAH 261218C00270000,-335,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,DOV,C,195,2026-12-18,DOV 261218C00195000,-431,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,EMR,C,150,2026-12-18,EMR 261218C00150000,-528,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,ERIE,C,270,2026-12-18,ERIE 261218C00270000,-353,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,FDS,C,310,2026-12-18,FDS 261218C00310000,-269,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,GD,C,340,2026-12-18,GD 261218C00340000,-250,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,IBM,C,225,2026-12-18,IBM 261218C00225000,-343,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,LOW,C,220,2026-12-18,LOW 261218C00220000,-438,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,ROP,C,460,2026-12-18,ROP 261218C00460000,-217,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,SPGI,C,440,2026-12-18,SPGI 261218C00440000,-194,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,TGT,C,165,2026-12-18,TGT 261218C00165000,-565,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,CLX,C,105,2026-12-18,CLX 261218C00105000,-1,short,Post-roll December calls
+KNG,2026-11-25,SHW,C,340,2026-12-18,SHW 261218C00340000,-255,https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=KNG,Post-roll December calls
+KNG,2026-11-25,PNR,C,67.50,2026-12-18,PNR 261218C00067500,-1,short,Post-roll December calls

@@ -1,3 +1,0 @@
-as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
-2026-11-20,DRI US L1826C250000 Equity,2026-12-18,250,Call,39.85296630859375,0.3985296630859375,2026-11-20,American,DRI,DRI US Equity,ivol(mid),option_chain_tab
-2026-11-20,DRI US L1727C240000 Equity,2027-12-17,240,Call,29.487659454345703,0.29487659454345705,2026-11-20,American,DRI,DRI US Equity,ivol(mid),option_chain_tab

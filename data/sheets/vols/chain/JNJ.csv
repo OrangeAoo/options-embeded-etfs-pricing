@@ -1,2 +1,0 @@
-as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
-2026-11-20,JNJ US L1826C230000 Equity,2026-12-18,230,Call,41.123165130615234,0.41123165130615236,2026-11-20,American,JNJ,JNJ US Equity,ivol(mid),option_chain_tab

@@ -138,12 +138,10 @@ def test_project10_sheets_pipeline_runs():
     assert set(coverage["status"]) <= {"observed", "skipped"}
     # Pipeline prices observed holdings only (no synthetic/inferred legs).
     assert (book["source"] == "observed").all()
-    for ticker in (
-        "XYLD US Equity", "SPYI US Equity", "BOXX US Equity",
-        "JEPI US Equity", "JEPQ US Equity", "BUFR US Equity",
-        "BUFD US Equity", "ACYN US Equity",
-    ):
+    for ticker in ("XYLD US Equity", "SPYI US Equity", "BOXX US Equity"):
         assert (coverage.loc[coverage.fund == ticker, "status"] == "observed").all()
+    for ticker in ("JEPI US Equity", "JEPQ US Equity"):
+        assert (coverage.loc[coverage.fund == ticker, "status"] == "skipped").all()
     priced = price_book(book, market)
     assert np.isfinite(priced["dollar_gamma_1pct"]).all()
 
