@@ -1,0 +1,4 @@
+as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
+2026-11-20,DUK US L1826C130000 Equity,2026-12-18,130,Call,18.931865692138672,0.18931865692138672,2026-11-20,American,DUK,DUK US Equity,ivol(mid),option_chain_tab
+2026-11-20,DUK US L1826C135000 Equity,2026-12-18,135,Call,17.512258529663086,0.17512258529663086,2026-11-20,American,DUK,DUK US Equity,ivol(mid),option_chain_tab
+2026-11-20,DUK US A1527C135000 Equity,2027-01-15,135,Call,18.639692306518555,0.18639692306518554,2026-11-20,American,DUK,DUK US Equity,ivol(mid),option_chain_tab

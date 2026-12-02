@@ -1,0 +1,2 @@
+as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
+2026-11-20,VZ US L1826D490000 Equity,2026-12-18,49,Call,24.74582862854004,0.2474582862854004,2026-11-20,American,VZ,VZ US Equity,ivol(mid),option_chain_tab

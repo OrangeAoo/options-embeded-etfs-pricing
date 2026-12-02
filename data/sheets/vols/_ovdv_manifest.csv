@@ -1,0 +1,4 @@
+underlying,file,n_rows,tenors,n_orphans_stripped
+SPX,ovdv/SPX.csv,45,30DAY|60DAY|3MTH|6MTH|12MTH,21
+NDX,ovdv/NDX.csv,45,30DAY|60DAY|3MTH|6MTH|12MTH,2
+RTY,ovdv/RTY.csv,45,30DAY|60DAY|3MTH|6MTH|12MTH,0

@@ -1,0 +1,3 @@
+as_of_date,security,expire_dt,strike,put_call,iv_pct,iv,iv_date,exer_typ,underlying,underlying_security,field,source_note
+2026-11-20,VRTX US L1826C600000 Equity,2026-12-18,600,Call,38.624019622802734,0.38624019622802735,2026-11-20,American,VRTX,VRTX US Equity,ivol(mid),option_chain_tab
+2026-11-20,VRTX US A1527C600000 Equity,2027-01-15,600,Call,35.849788665771484,0.35849788665771487,2026-11-20,American,VRTX,VRTX US Equity,ivol(mid),option_chain_tab
