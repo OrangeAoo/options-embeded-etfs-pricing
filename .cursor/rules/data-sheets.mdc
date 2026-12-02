@@ -1,11 +1,13 @@
 ---
-description: Use data/sheets/ only; never read Project10 xlsx from code
+description: Use data/sheets/ for core/; v1_* are dated CSV deliverables
 alwaysApply: true
 ---
 
 # Data source rule
 
-- Runtime data I/O uses **only** `data/sheets/` (`ETF_List.csv`, `Option_Book_Copy.csv`, `Underlying_Market_Copy.csv`, `holdings/*.csv`).
+- Runtime data I/O for `core/` uses **only** `data/sheets/` (`ETF_List.csv`, `Option_Book_Copy.csv`, `Underlying_Market_Copy.csv`, `holdings/*.csv`, optional `vols/`).
+- Dated Project 10 tables live under `data/v1_holdings/`, `data/v1_market/`, `data/v1_greeks/` (rebuild via `scripts/build_*_v1.py`).
 - Do **not** read or write `data/Project10_ETF_List.xlsx` from code.
+- Keep prospectus `INFERRED` legs in `holdings/` for JEPI/JEPQ/BUFR/BUFD/ACYN.
 - Entry point: `pipeline.build_from_sheets()`.
 - See `CLAUDE.md` and `data/sheets/README.md`.
