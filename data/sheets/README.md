@@ -1,19 +1,24 @@
 # Working data (`data/sheets/`)
 
-This folder is the **only** runtime data source for the project.
+Bloomberg snapshots used by `core/` and as inputs to the dated v1 builders.
 
 | File | Role |
 |---|---|
 | `ETF_List.csv` | Universe, AUM, strategy notes |
 | `Option_Book_Copy.csv` | Option terms + IV_MID |
 | `Underlying_Market_Copy.csv` | Spots, dividend yields, valuation date |
-| `holdings/<TICKER>.csv` | BQL positions per fund |
-| `vols/ovdv/`, `vols/chain/` | Clean IV surfaces / chain IVs (see `vols/README.md`, `vols/FETCH.md`) |
-| `Project10_IV_By_Underlying.xlsx` | Frozen BBG dump — do not edit; split via `scripts/export_vols_from_iv_xlsx.py` |
+| `Bloomberg_IV_Snapshot_2026_11_20.csv` | Frozen contract IVs + index OVDV grids |
+| `holdings/<TICKER>.csv` | BQL positions; JEPI/JEPQ/BUFR/BUFD/ACYN include `INFERRED` prospectus legs |
+| `vols/ovdv/`, `vols/chain/` | Cleaned surfaces / chain IVs ([vols/README](vols/README.md), [TOFETCH](vols/TOFETCH.md)) |
+| `Project10_IV_By_Underlying.xlsx` | Frozen IV workbook — do not edit; split via `scripts/export_vols_from_iv_xlsx.py` |
+
+Dated v1 outputs (issuer look-through, filled IVs, dollar Greeks) live under
+`data/v1_holdings/`, `data/v1_market/`, `data/v1_greeks/` — not in this folder.
 
 ## Rules
 
-1. Code and notebooks read **only** from `data/sheets/`.
+1. `core/` loaders read **only** from `data/sheets/` (plus optional `vols/` when wired).
 2. Do not point loaders at `data/Project10_ETF_List.xlsx`.
-3. To refresh from Bloomberg, re-export into these CSVs (`scripts/export_sheets_from_xlsx.py` is read-only on the xlsx).
-4. IV workbook: leave `Project10_IV_By_Underlying.xlsx` untouched; refresh `vols/` with `python scripts/export_vols_from_iv_xlsx.py`.
+3. Refresh BBG CSVs with `scripts/export_sheets_from_xlsx.py` (read-only on the xlsx).
+4. Re-freeze the IV workbook CSV with `python scripts/export_iv_workbook_csv.py`.
+5. Keep prospectus `INFERRED` rows in `holdings/` for the five funds without listed BBG options; v1 treats JEPI/JEPQ/ACYN as unresolved in its greeks baseline.
