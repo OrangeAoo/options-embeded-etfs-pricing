@@ -27,3 +27,7 @@ python scripts/export_vols_from_iv_xlsx.py
 - Chain: 67 equity underlyings + stripped SPX/NDX legs. Most equities are **sparse** (1–3 strikes), not a surface.
 
 See [FETCH.md](FETCH.md) for Bloomberg re-pull checklist (incl. 1W/2W/3W and the 5 funds without BBG listed holdings).
+
+## Successor
+
+For pricing the five opaque funds + complete index curves used in analysis, use **`../vols_v2/`** (built by `scripts/build_vols_v2.py`). This `vols/` tree remains the cleaned Bloomberg dump.
