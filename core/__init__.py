@@ -8,6 +8,7 @@ from .greek_engine import (
     price_book,
     spot_ladder,
     spot_time_grid,
+    spot_vol_scenarios,
     to_index_equivalent,
 )
 from .vol_surface import FlatVol, VolSurface
@@ -20,6 +21,7 @@ __all__ = [
     "aggregate",
     "spot_ladder",
     "spot_time_grid",
+    "spot_vol_scenarios",
     "gamma_flip",
     "bs_greeks",
     "add_expiry_bucket",

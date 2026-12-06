@@ -5,7 +5,8 @@ alwaysApply: true
 
 # Data source rule
 
-- Runtime data I/O for `core/` uses **only** `data/sheets/` (`ETF_List.csv`, `Option_Book_Copy.csv`, `Underlying_Market_Copy.csv`, `holdings/*.csv`, optional `vols/`).
+- Runtime data I/O for `core/` uses **only** `data/sheets/` (`ETF_List.csv`, `Option_Book_Copy.csv`, `Underlying_Market_Copy.csv`, `holdings/*.csv`, optional `vols/`, `vols_v2/`, `greeks_v2/`).
+- Prefer `vols_v2/` + `data_io.attach_vol_surfaces()` for surface-first pricing; rebuild Greeks with `scripts/build_greeks_v2.py`.
 - Dated Project 10 tables live under `data/v1_holdings/`, `data/v1_market/`, `data/v1_greeks/` (rebuild via `scripts/build_*_v1.py`).
 - Do **not** read or write `data/Project10_ETF_List.xlsx` from code.
 - Keep prospectus `INFERRED` legs in `holdings/` for JEPI/JEPQ/BUFR/BUFD/ACYN.

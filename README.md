@@ -20,6 +20,8 @@ data/sheets/
   Bloomberg_IV_Snapshot_2026_11_20.csv
   holdings/<TICKER>.csv          # BQL; JEPI/JEPQ/BUFR/BUFD/ACYN also carry INFERRED legs
   vols/ovdv/, vols/chain/        # cleaned IV grids / chain IVs (see vols/TOFETCH.md)
+  vols_v2/                       # complete surfaces + five-fund IVs (prefer for pricing)
+  greeks_v2/                     # surface-first $Γ / $ν / $vanna / $volga
 ```
 
 Code never reads `data/Project10_ETF_List.xlsx`. Refresh CSVs with:
@@ -27,6 +29,8 @@ Code never reads `data/Project10_ETF_List.xlsx`. Refresh CSVs with:
 ```bash
 python scripts/export_sheets_from_xlsx.py   # read-only from the frozen xlsx
 python scripts/export_vols_from_iv_xlsx.py  # split IV workbook → vols/ (xlsx untouched)
+python scripts/build_vols_v2.py            # complete surfaces + five-fund IVs
+python scripts/build_greeks_v2.py          # greeks_v2 from sheets + vols_v2
 ```
 
 ### Dated v1 deliverables (2026-11-20)
@@ -62,24 +66,28 @@ jupyter lab examples/
 
 ```python
 from core import pipeline, greek_engine
+from core.data_io import attach_vol_surfaces
 import numpy as np
 
 book, coverage, etfs, market = pipeline.build_from_sheets()  # sheets holdings (incl. INFERRED)
+market = attach_vol_surfaces(market, use_book_iv=False)     # vols_v2 surfaces
 priced = greek_engine.price_book(book, market)
 greek_engine.aggregate(priced, by="fund")
 ladder = greek_engine.spot_ladder(book, market, np.linspace(-0.1, 0.1, 21), by="bucket")
 ```
+
+Demo: `examples/mm_impact_demo.ipynb` — Part A MM inventory / hedges; Part B SPX/NDX + vol shocks.
 
 ## Layout
 
 ```text
 ./
 ├── data/
-│   ├── sheets/     # BBG snapshots, vols/, inferred holdings
+│   ├── sheets/     # BBG snapshots, vols/, vols_v2/, greeks_v2/, inferred holdings
 │   ├── v1_holdings/
 │   ├── v1_market/
 │   └── v1_greeks/
-├── core/           # BS pricing, Greeks, impact stub
+├── core/           # BS pricing, Greeks, impact
 ├── examples/
 └── README.md
 ```
@@ -91,4 +99,6 @@ ladder = greek_engine.spot_ladder(book, market, np.linspace(-0.1, 0.1, 21), by="
 | contracts | `position / multiplier` if `units == "shares"`, else `position` |
 | $Gamma per 1% | contracts × m × Γ × S² × 1% |
 | $Vega per vol pt | contracts × m × Vega × 1% |
+| $Vanna per vol pt | contracts × m × Vanna × S × 1% |
+| $Volga per vol pt² | contracts × m × Volga × (1%)² |
 | `mm_*` | street / MM side = −ETF |

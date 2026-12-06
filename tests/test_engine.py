@@ -55,6 +55,11 @@ def test_greeks_match_finite_differences(cp):
         return bs_greeks(spot, strike, t, rate, div_yield, v, cp)["delta"]
 
     assert greeks["vanna"] == pytest.approx((delta(v=vol + 1e-5) - delta(v=vol - 1e-5)) / 2e-5, rel=1e-5)
+
+    def vega(v=vol):
+        return bs_greeks(spot, strike, time_years, rate, div_yield, v, cp)["vega"]
+
+    assert greeks["volga"] == pytest.approx((vega(vol + 1e-5) - vega(vol - 1e-5)) / 2e-5, rel=1e-4)
     assert greeks["charm"] == pytest.approx(
         -(delta(t=time_years + dt) - delta(t=time_years - dt)) / (2 * dt) / 365, rel=1e-4
     )
@@ -136,8 +141,8 @@ def test_project10_sheets_pipeline_runs():
     assert len(etf_list) >= 20
     assert (coverage["status"] == "observed").any()
     assert set(coverage["status"]) <= {"observed", "skipped"}
-    # Pipeline prices observed holdings only (no synthetic/inferred legs).
-    assert (book["source"] == "observed").all()
+    assert set(book["source"]) <= {"observed", "inferred"}
+    assert (book["source"] == "inferred").any()
     for ticker in (
         "XYLD US Equity", "SPYI US Equity", "BOXX US Equity",
         "JEPI US Equity", "JEPQ US Equity", "BUFR US Equity",
@@ -146,6 +151,40 @@ def test_project10_sheets_pipeline_runs():
         assert (coverage.loc[coverage.fund == ticker, "status"] == "observed").all()
     priced = price_book(book, market)
     assert np.isfinite(priced["dollar_gamma_1pct"]).all()
+    assert np.isfinite(priced["dollar_volga_1vol"]).all()
+
+
+def test_attach_vols_v2_and_spot_vol_scenarios():
+    book, _, _, market = pipeline.build_from_sheets(SHEETS)
+    market = data_io.attach_vol_surfaces(market, SHEETS, use_book_iv=False)
+    assert {"SPX", "NDX", "SPY", "QQQ"}.issubset(market.surfaces)
+    sample = book[book["underlying"].isin(["SPX", "SPY", "NDX", "QQQ"])].head(20)
+    from core import spot_vol_scenarios
+
+    grid = spot_vol_scenarios(
+        sample, market,
+        spot_shocks=[-0.05, 0.0],
+        vol_shifts=[0.0, 0.01],
+        by=None,
+    )
+    assert {"spot_shock", "vol_shift", "mm_dollar_gamma_1pct", "d_mm_dollar_vega_1vol"} <= set(grid.columns)
+    zero = grid[(grid.spot_shock == 0) & (grid.vol_shift == 0)].iloc[0]
+    assert zero["d_mm_dollar_gamma_1pct"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_hedge_notionals_es_scaling():
+    market = MarketData(date(2026, 11, 20), {"SPX": 5000.0}, default_vol=0.2)
+    book = pd.DataFrame({
+        "fund": ["F"], "underlying": ["SPX"], "expiry": ["2026-12-18"],
+        "cp": ["C"], "strike": [5000], "position": [-10],
+    })
+    priced = price_book(book, market)
+    hedges = impact.hedge_notionals(priced)
+    row = hedges.iloc[0]
+    assert row["hedge_instrument"] == "ES"
+    assert row["hedge_contracts_per_1pct"] == pytest.approx(
+        row["mm_dollar_gamma_1pct"] / (50.0 * 5000.0)
+    )
 
 
 def test_index_shock_ladder_parallel_matches_spot_ladder():

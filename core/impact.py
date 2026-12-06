@@ -1,29 +1,56 @@
-"""Impact stub (workflow D): shock SPX / NDX, report MM-side dollar gamma and vega.
+"""Impact (workflow D): spot / vol shocks → MM-side $gamma / $vega and hedge notionals.
 
-Street side = -ETF. OI/ADV normalization is a separate hook once liquidity data lands.
+Framing
+-------
+The sheets book is *fund* holdings, not exchange MM open interest. Impact numbers
+assume dealers are short the fund's option overlay (street = −ETF). That is an
+upper bound on hedge flow if APs / issuers warehouse 100% of the overlay with
+street options desks.
+
+ACYN is a prospectus proxy of separate SPX/NDX puts, not a true worst-of. Use
+`correlated_index_shock` / `acyN_basket_note` when quoting multi-index risk.
 """
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import Iterable, Optional, Sequence, Union
+from typing import Dict, Iterable, Optional, Sequence, Union
 
 import numpy as np
 import pandas as pd
 
 from .greek_engine import MarketData, aggregate, price_book
 
-# Underlyings that move with an SPX shock vs an NDX shock.
+# Underlyings that move with an SPX / NDX / RTY shock.
 SPX_UNDERLYINGS = frozenset({"SPX", "SPY", "XSP", "ES"})
 NDX_UNDERLYINGS = frozenset({"NDX", "NDXP", "NQX", "QQQ", "NQ"})
+RTY_UNDERLYINGS = frozenset({"RTY", "RUT", "IWM", "RT"})
+
+# Futures / ETF share hedge instruments for translating $gamma into tradeables.
+# Contract notional ≈ multiplier × spot (ES $50/pt, NQ $20/pt; ETF shares m=1).
+HEDGE_SPECS: Dict[str, Dict[str, Union[str, float]]] = {
+    "SPX": {"instrument": "ES", "kind": "future", "multiplier": 50.0},
+    "SPY": {"instrument": "SPY", "kind": "etf", "multiplier": 1.0},
+    "NDX": {"instrument": "NQ", "kind": "future", "multiplier": 20.0},
+    "QQQ": {"instrument": "QQQ", "kind": "etf", "multiplier": 1.0},
+    "RTY": {"instrument": "RTY", "kind": "future", "multiplier": 50.0},
+    "IWM": {"instrument": "IWM", "kind": "etf", "multiplier": 1.0},
+}
+
+MM_FRAMING = (
+    "Assume the street is short the fund option overlay (mm_* = −ETF). "
+    "Book = fund holdings, not exchange OI — treat as an upper-bound dealer inventory."
+)
 
 
 def index_family(underlying: str) -> str:
-    """Map an underlying ticker to 'SPX', 'NDX', or 'OTHER'."""
+    """Map an underlying ticker to 'SPX', 'NDX', 'RTY', or 'OTHER'."""
     name = underlying.upper()
     if name in SPX_UNDERLYINGS:
         return "SPX"
     if name in NDX_UNDERLYINGS:
         return "NDX"
+    if name in RTY_UNDERLYINGS:
+        return "RTY"
     return "OTHER"
 
 
@@ -31,6 +58,7 @@ def shock_market(
     market: MarketData,
     spx_shock: float = 0.0,
     ndx_shock: float = 0.0,
+    rty_shock: float = 0.0,
     other_shock: float = 0.0,
     days_forward: float = 0.0,
 ) -> MarketData:
@@ -42,6 +70,8 @@ def shock_market(
             shock = spx_shock
         elif family == "NDX":
             shock = ndx_shock
+        elif family == "RTY":
+            shock = rty_shock
         else:
             shock = other_shock
         shocked_spots[underlying] = spot * (1.0 + shock)
@@ -50,17 +80,39 @@ def shock_market(
     return replace(market, spots=shocked_spots, valuation_date=new_date.date())
 
 
+def correlated_index_shock(
+    market: MarketData,
+    spx_shock: float,
+    corr_ndx: float = 0.85,
+    corr_rty: float = 0.75,
+    days_forward: float = 0.0,
+) -> MarketData:
+    """Shock SPX by `spx_shock` and scale NDX/RTY by equity-index correlations.
+
+    Proxy for ACYN-style multi-index moves without a full basket / worst-of model.
+    """
+    return shock_market(
+        market,
+        spx_shock=spx_shock,
+        ndx_shock=spx_shock * corr_ndx,
+        rty_shock=spx_shock * corr_rty,
+        other_shock=spx_shock * corr_ndx,
+        days_forward=days_forward,
+    )
+
+
 def index_shock_scenario(
     book: pd.DataFrame,
     market: MarketData,
     spx_shock: float = 0.0,
     ndx_shock: float = 0.0,
+    rty_shock: float = 0.0,
     other_shock: float = 0.0,
     vol_shift: float = 0.0,
     vol_mode: Optional[str] = None,
     by: Union[str, Sequence[str], None] = "bucket",
 ) -> pd.DataFrame:
-    """Reprice the book under one SPX/NDX spot shock (and optional parallel vol shift)."""
+    """Reprice the book under one SPX/NDX/RTY spot shock (and optional parallel vol shift)."""
     pricing_market = replace(
         market,
         vol_mode=vol_mode or market.vol_mode,
@@ -70,6 +122,7 @@ def index_shock_scenario(
         pricing_market,
         spx_shock=spx_shock,
         ndx_shock=ndx_shock,
+        rty_shock=rty_shock,
         other_shock=other_shock,
     )
     priced = price_book(book, shocked, vol_shift=vol_shift)
@@ -81,7 +134,8 @@ def index_shock_scenario(
 
     summary.insert(0, "spx_shock", round(float(spx_shock), 6))
     summary.insert(1, "ndx_shock", round(float(ndx_shock), 6))
-    summary.insert(2, "vol_shift", round(float(vol_shift), 6))
+    summary.insert(2, "rty_shock", round(float(rty_shock), 6))
+    summary.insert(3, "vol_shift", round(float(vol_shift), 6))
     return summary
 
 
@@ -93,25 +147,35 @@ def index_shock_ladder(
     vol_mode: Optional[str] = "sticky_delta",
     by: Union[str, Sequence[str], None] = "bucket",
     vol_shift: float = 0.0,
+    corr_ndx: float = 0.85,
+    corr_rty: float = 0.75,
 ) -> pd.DataFrame:
     """Ladder of MM dollar gamma / vega under equity shocks.
 
     mode:
-      parallel — same shock on SPX and NDX
-      spx_only — shock SPX-family only
-      ndx_only — shock NDX-family only
+      parallel     — same shock on SPX, NDX, RTY
+      spx_only     — shock SPX-family only
+      ndx_only     — shock NDX-family only
+      correlated   — SPX shock; NDX/RTY = corr × SPX (ACYN-style)
     """
     rows = []
     for shock in shocks:
         shock = float(shock)
         if mode == "parallel":
-            spx_shock, ndx_shock = shock, shock
+            spx_shock, ndx_shock, rty_shock = shock, shock, shock
         elif mode == "spx_only":
-            spx_shock, ndx_shock = shock, 0.0
+            spx_shock, ndx_shock, rty_shock = shock, 0.0, 0.0
         elif mode == "ndx_only":
-            spx_shock, ndx_shock = 0.0, shock
+            spx_shock, ndx_shock, rty_shock = 0.0, shock, 0.0
+        elif mode == "correlated":
+            spx_shock = shock
+            ndx_shock = shock * corr_ndx
+            rty_shock = shock * corr_rty
         else:
-            raise ValueError(f"mode must be parallel, spx_only, or ndx_only; got {mode!r}")
+            raise ValueError(
+                "mode must be parallel, spx_only, ndx_only, or correlated; "
+                f"got {mode!r}"
+            )
 
         rows.append(
             index_shock_scenario(
@@ -119,12 +183,110 @@ def index_shock_ladder(
                 market,
                 spx_shock=spx_shock,
                 ndx_shock=ndx_shock,
+                rty_shock=rty_shock,
                 vol_shift=vol_shift,
                 vol_mode=vol_mode,
                 by=by,
             )
         )
     return pd.concat(rows, ignore_index=True)
+
+
+def hedge_notionals(
+    priced: pd.DataFrame,
+    spots: Optional[Dict[str, float]] = None,
+    by: Union[str, Sequence[str], None] = "underlying",
+) -> pd.DataFrame:
+    """Translate MM $gamma (1% move) into futures / ETF share hedge sizes.
+
+    After a +1% spot move, dollar delta changes by `mm_dollar_gamma_1pct`. Flattening
+    that requires trading the same dollar notional of the hedge instrument:
+
+        contracts = mm_dollar_gamma_1pct / (multiplier × spot)
+
+    $vega is left in dollars-per-vol-point (dealers shed that many $ of vega).
+    """
+    work = priced.copy()
+    if "index_family" not in work.columns:
+        work["index_family"] = work["underlying"].map(index_family)
+    if spots is None:
+        if "spot" not in work.columns:
+            raise ValueError("priced book needs a spot column, or pass spots=")
+        spot_map = work.groupby("underlying")["spot"].first().to_dict()
+    else:
+        spot_map = spots
+
+    group_keys = ["underlying"] if by is None else ([by] if isinstance(by, str) else list(by))
+    if "underlying" not in group_keys:
+        group_keys = ["underlying", *group_keys]
+
+    greek_cols = [
+        c for c in (
+            "mm_dollar_gamma_1pct",
+            "mm_dollar_vega_1vol",
+            "mm_dollar_vanna_1vol",
+            "mm_dollar_volga_1vol",
+            "mm_dollar_delta",
+        )
+        if c in work.columns
+    ]
+    summary = work.groupby(group_keys, dropna=False)[greek_cols].sum().reset_index()
+    summary["spot"] = summary["underlying"].map(spot_map)
+    summary["index_family"] = summary["underlying"].map(index_family)
+
+    rows = []
+    for _, row in summary.iterrows():
+        und = row["underlying"]
+        spec = HEDGE_SPECS.get(und) or HEDGE_SPECS.get(index_family(und))
+        spot = float(row["spot"]) if np.isfinite(row.get("spot", np.nan)) else np.nan
+        gamma = float(row.get("mm_dollar_gamma_1pct", np.nan))
+        if not np.isfinite(spot) or spot == 0:
+            instrument, kind, mult, contracts = None, None, np.nan, np.nan
+        elif spec is not None:
+            instrument = str(spec["instrument"])
+            kind = str(spec["kind"])
+            mult = float(spec["multiplier"])
+            contracts = gamma / (mult * spot)
+        else:
+            # Single-name residual: hedge in shares of the underlying.
+            instrument, kind, mult = und, "shares", 1.0
+            contracts = gamma / spot
+        out = row.to_dict()
+        out.update({
+            "hedge_instrument": instrument,
+            "hedge_kind": kind,
+            "hedge_multiplier": mult,
+            "hedge_contracts_per_1pct": contracts,
+            "hedge_notional_1pct": gamma,
+            "vega_usd_per_vol": float(row.get("mm_dollar_vega_1vol", np.nan)),
+        })
+        rows.append(out)
+    return pd.DataFrame(rows)
+
+
+def mm_inventory_report(
+    priced: pd.DataFrame,
+    by: Union[str, Sequence[str], None] = "bucket",
+) -> pd.DataFrame:
+    """Compact MM-side inventory table (street = −ETF)."""
+    work = priced.copy()
+    if "index_family" not in work.columns:
+        work["index_family"] = work["underlying"].map(index_family)
+    summary = aggregate(work, by=by)
+    if by is not None:
+        summary = summary.reset_index()
+    summary.insert(0, "mm_framing", MM_FRAMING)
+    return summary
+
+
+def acyN_basket_note() -> str:
+    """Caveat for ACYN: book is parallel single-index puts, not true worst-of."""
+    return (
+        "ACYN prospectus risk is a worst-of SPX/NDX (historically also RTY) autocallable "
+        "put overlay. The sheets book proxies this with separate index puts sized to AUM. "
+        "That overstates diversification and understates gap risk when the worst name "
+        "gaps alone. Prefer mode='correlated' shocks; true worst-of needs a basket pricer."
+    )
 
 
 def liquidity_normalize(priced: pd.DataFrame, oi_adv: pd.DataFrame) -> pd.DataFrame:
@@ -151,8 +313,10 @@ def story_outline() -> dict:
     """Short outline for the vol-impact slide."""
     return {
         "hook": "After a spot shock, how much $gamma / $vega does the street sit on.",
-        "method": "Price the book under sticky-delta SPX/NDX ladders; report mm_* columns.",
-        "mm_convention": "Street side = -ETF holdings (upper bound on dealer hedge flow).",
+        "method": "Price the full book under sticky-delta SPX/NDX ladders off vols_v2; report mm_*.",
+        "mm_convention": MM_FRAMING,
+        "hedges": "Map mm_$gamma → ES/NQ/SPY/QQQ hedge contracts; mm_$vega is vol the street must shed.",
+        "acyN": acyN_basket_note(),
         "extensions": "Roll-date event study; vega vs call skew; net vs leveraged-ETF gamma.",
-        "open_data": "Need oi_adv.csv and real OVDV surfaces before quoting impact numbers.",
+        "open_data": "Optional: oi_adv.csv for capacity; 1W–3W OVDV for JEPI/JEPQ weeklies.",
     }

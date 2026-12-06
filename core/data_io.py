@@ -19,12 +19,14 @@ import numpy as np
 import pandas as pd
 
 from .greek_engine import MarketData
+from .vol_surface import VolSurface
 
 PathLike = Union[str, Path]
 
 ROOT = Path(__file__).resolve().parents[1]
 SHEETS_DIR = ROOT / "data" / "sheets"
 HOLDINGS_DIR = SHEETS_DIR / "holdings"
+VOLS_V2_OVDV = SHEETS_DIR / "vols_v2" / "ovdv"
 
 UNDERLYING_ALIASES = {
     "SPY US": "SPY",
@@ -133,7 +135,9 @@ def load_holdings(sheets_dir: PathLike = SHEETS_DIR, options_only: bool = True) 
     iv_pct = pd.to_numeric(merged["iv_pct"], errors="coerce")
     merged["iv"] = iv_pct / 100.0
     merged["units"] = "contracts"
-    merged["source"] = "observed"
+    # Prospectus look-through rows are tagged INFERRED* in holdings IDs.
+    inferred = merged["holding_id"].astype(str).str.upper().str.startswith("INFERRED")
+    merged["source"] = np.where(inferred, "inferred", "observed")
     merged["is_option"] = True
 
     cols = [
@@ -142,6 +146,51 @@ def load_holdings(sheets_dir: PathLike = SHEETS_DIR, options_only: bool = True) 
     ]
     out = merged[cols].dropna(subset=["fund", "underlying", "expiry", "cp", "strike"])
     return out.reset_index(drop=True)
+
+
+def load_vol_surfaces(
+    sheets_dir: PathLike = SHEETS_DIR,
+    spots: dict[str, float] | None = None,
+    ovdv_dir: PathLike | None = None,
+) -> dict[str, VolSurface]:
+    """Load moneyness × tenor OVDV grids from vols_v2/ovdv (or a sibling folder)."""
+    sheets_dir = _require_sheets_dir(sheets_dir)
+    ovdv_dir = Path(ovdv_dir) if ovdv_dir is not None else sheets_dir / "vols_v2" / "ovdv"
+    if not ovdv_dir.is_dir():
+        raise FileNotFoundError(f"OVDV directory not found: {ovdv_dir}")
+
+    if spots is None:
+        spots = load_market(sheets_dir).spots
+
+    surfaces: dict[str, VolSurface] = {}
+    for path in sorted(ovdv_dir.glob("*.csv")):
+        name = path.stem.upper()
+        ref_spot = spots.get(name)
+        if ref_spot is None or not np.isfinite(ref_spot):
+            # Surface usable for sticky_strike IV lookup even without a live spot.
+            ref_spot = 1.0
+        surfaces[name] = VolSurface.from_csv(path, ref_spot=float(ref_spot))
+    return surfaces
+
+
+def attach_vol_surfaces(
+    market: MarketData,
+    sheets_dir: PathLike = SHEETS_DIR,
+    *,
+    use_book_iv: bool = False,
+    vol_mode: str = "sticky_delta",
+    ovdv_dir: PathLike | None = None,
+) -> MarketData:
+    """Return a MarketData copy with vols_v2 surfaces attached (surface-first pricing)."""
+    from dataclasses import replace
+
+    surfaces = load_vol_surfaces(sheets_dir, spots=market.spots, ovdv_dir=ovdv_dir)
+    return replace(
+        market,
+        surfaces={**market.surfaces, **surfaces},
+        use_book_iv=use_book_iv,
+        vol_mode=vol_mode,
+    )
 
 
 def load_market(

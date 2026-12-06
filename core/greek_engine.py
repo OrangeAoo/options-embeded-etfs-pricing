@@ -8,6 +8,8 @@ Conventions (ETF side = as held; street / MM side = -ETF):
     $Vega per vol pt    = contracts * m * Vega * 0.01
     $Theta per day      = contracts * m * Theta_per_day
     $Vanna per vol pt   = contracts * m * Vanna * S * 0.01
+    $Volga / vomma      = contracts * m * Volga * 0.01^2
+                        (Volga = ∂²V/∂σ² = vega * d1 * d2 / σ)
 
 Street = -ETF is an upper bound on dealer hedge flow.
 """
@@ -30,6 +32,7 @@ DOLLAR_COLS = [
     "dollar_vega_1vol",
     "dollar_theta_1d",
     "dollar_vanna_1vol",
+    "dollar_volga_1vol",
 ]
 MM_COLS = ["mm_" + col for col in DOLLAR_COLS]
 REQUIRED_BOOK_COLS = ["fund", "underlying", "expiry", "cp", "strike", "position"]
@@ -102,6 +105,8 @@ def bs_greeks(spot, strike, time_years, rate, div_yield, vol, cp) -> Dict[str, n
     theta = np.where(is_call, theta_call, theta_put) / 365.0
 
     vanna = -disc_div * pdf * d2 / sigma
+    # Vomma / volga: ∂vega/∂σ = vega * d1 * d2 / σ
+    volga = vega * d1 * d2 / sigma
     charm_call = (
         div_yield * disc_div * Nd1
         - disc_div * pdf * (2 * (rate - div_yield) * T - d2 * sigma * sqrt_T)
@@ -121,6 +126,7 @@ def bs_greeks(spot, strike, time_years, rate, div_yield, vol, cp) -> Dict[str, n
         "vega": np.where(live, vega, zero),
         "theta": np.where(live, theta, zero),
         "vanna": np.where(live, vanna, zero),
+        "volga": np.where(live, volga, zero),
         "charm": np.where(live, charm, zero),
         "d1": np.where(live, d1, np.nan),
     }
@@ -230,6 +236,7 @@ def price_book(book: pd.DataFrame, market: MarketData, vol_shift: float = 0.0) -
     out["dollar_vega_1vol"] = contracts_x_mult * greeks["vega"] * 0.01
     out["dollar_theta_1d"] = contracts_x_mult * greeks["theta"]
     out["dollar_vanna_1vol"] = contracts_x_mult * greeks["vanna"] * spots * 0.01
+    out["dollar_volga_1vol"] = contracts_x_mult * greeks["volga"] * (0.01 ** 2)
 
     for col in DOLLAR_COLS:
         out["mm_" + col] = -out[col]
@@ -324,6 +331,58 @@ def gamma_flip(ladder: pd.DataFrame, col: str = "mm_dollar_gamma_1pct") -> Optio
     if not crossings:
         return None
     return min(crossings, key=abs)
+
+
+def spot_vol_scenarios(
+    book: pd.DataFrame,
+    market: MarketData,
+    spot_shocks: Iterable[float] = (-0.05, 0.0, 0.05),
+    vol_shifts: Iterable[float] = (-0.02, 0.0, 0.02),
+    by: Union[str, Sequence[str], None] = None,
+    vol_mode: Optional[str] = None,
+) -> pd.DataFrame:
+    """Reprice under a spot × parallel-vol grid. Uses surfaces (use_book_iv=False).
+
+    vol_shifts are absolute (e.g. +0.02 = +2 vol points). Returns MM-side dollar Greeks
+    plus Δ vs the (0, 0) base scenario when that cell is present.
+    """
+    base_market = replace(
+        market,
+        vol_mode=vol_mode or market.vol_mode,
+        use_book_iv=False,
+    )
+    rows = []
+    for spot_shock in spot_shocks:
+        shocked = base_market.shocked(spot_shock=float(spot_shock))
+        for vol_shift in vol_shifts:
+            priced = price_book(book, shocked, vol_shift=float(vol_shift))
+            if by is None:
+                summary = aggregate(priced)
+            else:
+                summary = aggregate(priced, by=by).reset_index()
+            summary.insert(0, "spot_shock", round(float(spot_shock), 6))
+            summary.insert(1, "vol_shift", round(float(vol_shift), 6))
+            rows.append(summary)
+
+    out = pd.concat(rows, ignore_index=True)
+    base_mask = (out["spot_shock"] == 0.0) & (out["vol_shift"] == 0.0)
+    if not base_mask.any():
+        return out
+
+    key_cols = [] if by is None else ([by] if isinstance(by, str) else list(by))
+    greek_cols = [c for c in out.columns if c.startswith("mm_dollar_") or c.startswith("dollar_")]
+    base = out.loc[base_mask, key_cols + greek_cols].copy()
+    if key_cols:
+        base = base.rename(columns={c: f"_base_{c}" for c in greek_cols})
+        out = out.merge(base, on=key_cols, how="left")
+        for col in greek_cols:
+            out[f"d_{col}"] = out[col] - out[f"_base_{col}"]
+            out.drop(columns=[f"_base_{col}"], inplace=True)
+    else:
+        base_vals = base.iloc[0]
+        for col in greek_cols:
+            out[f"d_{col}"] = out[col] - float(base_vals[col])
+    return out
 
 
 def to_index_equivalent(
