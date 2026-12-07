@@ -80,23 +80,75 @@ def shock_market(
     return replace(market, spots=shocked_spots, valuation_date=new_date.date())
 
 
+def equity_shock_beta(
+    market: MarketData,
+    corr: float,
+    driver: str = "SPX",
+    follower: str = "NDX",
+    tenor: float = 30.0 / 365.0,
+) -> float:
+    """Conditional shock beta: E[shock_follower | shock_driver] = beta · shock_driver.
+
+    Uses ATM IV from ``market.surfaces`` as a vol proxy:
+    ``beta = corr * sigma_follower / sigma_driver``.
+    With sigma_NDX > sigma_SPX and corr≈0.85 this yields beta > 1 (NDX moves more).
+    Falls back to ``corr`` if surfaces / spots are missing.
+    """
+    surfaces = getattr(market, "surfaces", None) or {}
+    spots = getattr(market, "spots", None) or {}
+    if driver not in surfaces or follower not in surfaces:
+        return float(corr)
+    if driver not in spots or follower not in spots:
+        return float(corr)
+    try:
+        sig_d = float(
+            surfaces[driver].iv(
+                [spots[driver]], tenor, spot=spots[driver], mode="sticky_strike"
+            )[0]
+        )
+        sig_f = float(
+            surfaces[follower].iv(
+                [spots[follower]], tenor, spot=spots[follower], mode="sticky_strike"
+            )[0]
+        )
+    except Exception:
+        return float(corr)
+    if not np.isfinite(sig_d) or not np.isfinite(sig_f) or sig_d <= 0:
+        return float(corr)
+    return float(corr) * float(sig_f) / float(sig_d)
+
+
 def correlated_index_shock(
     market: MarketData,
     spx_shock: float,
     corr_ndx: float = 0.85,
     corr_rty: float = 0.75,
     days_forward: float = 0.0,
+    beta_ndx: Optional[float] = None,
+    beta_rty: Optional[float] = None,
 ) -> MarketData:
-    """Shock SPX by `spx_shock` and scale NDX/RTY by equity-index correlations.
+    """Shock SPX by `spx_shock` and co-move NDX/RTY with vol-consistent betas.
 
-    Proxy for ACYN-style multi-index moves without a full basket / worst-of model.
+    Default: ``E[NDX|SPX] = beta_ndx · SPX`` with
+    ``beta_ndx = corr_ndx * sigma_NDX / sigma_SPX`` (ATM IV proxy), so NDX
+    typically moves *more* than SPX. Pass ``beta_ndx`` / ``beta_rty`` to override.
     """
+    b_ndx = (
+        float(beta_ndx)
+        if beta_ndx is not None
+        else equity_shock_beta(market, corr_ndx, "SPX", "NDX")
+    )
+    b_rty = (
+        float(beta_rty)
+        if beta_rty is not None
+        else equity_shock_beta(market, corr_rty, "SPX", "RTY")
+    )
     return shock_market(
         market,
         spx_shock=spx_shock,
-        ndx_shock=spx_shock * corr_ndx,
-        rty_shock=spx_shock * corr_rty,
-        other_shock=spx_shock * corr_ndx,
+        ndx_shock=spx_shock * b_ndx,
+        rty_shock=spx_shock * b_rty,
+        other_shock=spx_shock * b_ndx,
         days_forward=days_forward,
     )
 
@@ -149,6 +201,8 @@ def index_shock_ladder(
     vol_shift: float = 0.0,
     corr_ndx: float = 0.85,
     corr_rty: float = 0.75,
+    beta_ndx: Optional[float] = None,
+    beta_rty: Optional[float] = None,
 ) -> pd.DataFrame:
     """Ladder of MM dollar gamma / vega under equity shocks.
 
@@ -156,8 +210,24 @@ def index_shock_ladder(
       parallel     — same shock on SPX, NDX, RTY
       spx_only     — shock SPX-family only
       ndx_only     — shock NDX-family only
-      correlated   — SPX shock; NDX/RTY = corr × SPX (ACYN-style)
+      correlated   — SPX shock; NDX/RTY = beta · SPX with
+                     beta = corr * sigma_follower / sigma_SPX (ATM IV),
+                     so higher-vol indices move more (override via beta_*)
     """
+    if mode == "correlated":
+        b_ndx = (
+            float(beta_ndx)
+            if beta_ndx is not None
+            else equity_shock_beta(market, corr_ndx, "SPX", "NDX")
+        )
+        b_rty = (
+            float(beta_rty)
+            if beta_rty is not None
+            else equity_shock_beta(market, corr_rty, "SPX", "RTY")
+        )
+    else:
+        b_ndx = b_rty = None
+
     rows = []
     for shock in shocks:
         shock = float(shock)
@@ -169,8 +239,8 @@ def index_shock_ladder(
             spx_shock, ndx_shock, rty_shock = 0.0, shock, 0.0
         elif mode == "correlated":
             spx_shock = shock
-            ndx_shock = shock * corr_ndx
-            rty_shock = shock * corr_rty
+            ndx_shock = shock * float(b_ndx)
+            rty_shock = shock * float(b_rty)
         else:
             raise ValueError(
                 "mode must be parallel, spx_only, ndx_only, or correlated; "

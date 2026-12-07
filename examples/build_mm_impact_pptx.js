@@ -5,7 +5,7 @@
 const pptxgen = require("/tmp/pptx-build/node_modules/pptxgenjs");
 const path = require("path");
 
-const OUT = path.join(__dirname, "MM_Impact_Presentation.pptx");
+const OUT = path.join(__dirname, "Presentation.pptx");
 
 const THEME = {
   name: "MM Risk Desk",
@@ -69,7 +69,7 @@ async function main() {
       y: 7.15,
       w: 1.2,
       h: 0.25,
-      fontSize: 10,
+      fontSize: 12,
       color: MUTED,
       align: "right",
       margin: 0,
@@ -91,7 +91,7 @@ async function main() {
       y: 0.28,
       w: 2.1,
       h: 0.32,
-      fontSize: 11,
+      fontSize: 14,
       bold: true,
       color: WHITE,
       align: "center",
@@ -124,10 +124,10 @@ async function main() {
     });
     slide.addText(label, {
       x: x + 0.12,
-      y: y + 0.78,
+      y: y + 0.7,
       w: w - 0.24,
-      h: 0.4,
-      fontSize: 12,
+      h: 0.55,
+      fontSize: 20,
       color: ICE,
       align: "center",
       margin: 0,
@@ -135,7 +135,7 @@ async function main() {
     });
   }
 
-  const TOTAL = 13;
+  const TOTAL = 20; // +1 intro before agenda
 
   // ═══════════════════════════════════════════════════════════════════════════
   // SLIDE 1 — Title
@@ -161,22 +161,79 @@ async function main() {
       fontSize: 40, bold: true, color: WHITE, margin: 0, isTextBox: true,
     });
     s.addText(texts[1], {
-      x: 0.8, y: 3.2, w: 11.5, h: 0.4,
-      fontSize: 18, color: ICE, margin: 0, isTextBox: true,
+      x: 0.8, y: 3.2, w: 11.5, h: 0.45,
+      fontSize: 22, color: ICE, margin: 0, isTextBox: true,
     });
     s.addText(texts[2], {
-      x: 0.8, y: 4.0, w: 11.5, h: 0.35,
-      fontSize: 14, color: TEAL, margin: 0, isTextBox: true,
+      x: 0.8, y: 4.0, w: 11.5, h: 0.4,
+      fontSize: 20, color: TEAL, margin: 0, isTextBox: true,
     });
     s.addText(texts[3], {
-      x: 0.8, y: 6.6, w: 11.5, h: 0.3,
-      fontSize: 13, color: MUTED, margin: 0, isTextBox: true,
+      x: 0.8, y: 6.55, w: 11.5, h: 0.35,
+      fontSize: 20, color: MUTED, margin: 0, isTextBox: true,
     });
     wordLog.push({ n: 1, words: countWords(texts), title: "Title" });
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 2 — Agenda
+  // SLIDE 2 — Project intro
+  // ═══════════════════════════════════════════════════════════════════════════
+  {
+    const s = pres.addSlide({ sectionTitle: "Opening" });
+    s.addShape(pres.shapes.RECTANGLE, {
+      x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: WHITE },
+    });
+    sectionChip(s, "Overview");
+    s.addText("Why this project", {
+      x: 0.5, y: 0.75, w: 12, h: 0.5,
+      fontSize: 32, bold: true, color: NAVY, margin: 0, isTextBox: true,
+    });
+
+    const bullets = [
+      {
+        h: "Question",
+        d: "How much $γ and $ν sit in the largest option-embedded ETFs — and what does that mean for equity vol?",
+      },
+      {
+        h: "Lens",
+        d: "Frame dealers as short the fund overlay (mm_* = −ETF): upper-bound street inventory from holdings, not OI.",
+      },
+      {
+        h: "Method",
+        d: "Bloomberg holdings + surfaces → dollar Greeks → spot/vol shock scenarios (parallel, single-index, correlated).",
+      },
+    ];
+    bullets.forEach((b, i) => {
+      const y = 1.55 + i * 1.55;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+        x: 0.5, y, w: 12.3, h: 1.35,
+        fill: { color: ICE },
+        rectRadius: 0.08,
+      });
+      s.addShape(pres.shapes.RECTANGLE, {
+        x: 0.5, y, w: 0.14, h: 1.35,
+        fill: { color: i === 0 ? TEAL : i === 1 ? CORAL : NAVY },
+      });
+      s.addText(b.h, {
+        x: 0.9, y: y + 0.22, w: 2.2, h: 0.4,
+        fontSize: 22, bold: true, color: TEAL, margin: 0, isTextBox: true,
+      });
+      s.addText(b.d, {
+        x: 3.2, y: y + 0.22, w: 9.2, h: 0.95,
+        fontSize: 20, color: NAVY, margin: 0, isTextBox: true,
+      });
+    });
+
+    const texts = [
+      "Why this project",
+      ...bullets.flatMap((b) => [b.h, b.d]),
+    ];
+    wordLog.push({ n: 2, words: countWords(texts), title: "Intro" });
+    addFooter(s, 2, TOTAL);
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // SLIDE 3 — Agenda
   // ═══════════════════════════════════════════════════════════════════════════
   {
     const s = pres.addSlide({ sectionTitle: "Opening" });
@@ -190,7 +247,7 @@ async function main() {
     });
 
     const parts = [
-      { num: "01", title: "Data specification", desc: "BBG inputs, gaps, prospectus inference" },
+      { num: "01", title: "Data specification", desc: "BQL · OVDV · IVOL · gaps & inference" },
       { num: "02", title: "MM book snapshot", desc: "Dollar γ / ν inventory & hedges" },
       { num: "03", title: "Sensitivity analysis", desc: "Vol shifts & spot shocks · 3 scenarios" },
       { num: "04", title: "Conclusion", desc: "Desk takeaways in one page" },
@@ -207,21 +264,21 @@ async function main() {
         fontSize: 28, bold: true, color: GOLD, margin: 0, isTextBox: true,
       });
       s.addText(p.title, {
-        x: x + 0.2, y: 3.1, w: 2.6, h: 0.9,
-        fontSize: 20, bold: true, color: WHITE, margin: 0, isTextBox: true,
+        x: x + 0.2, y: 3.05, w: 2.6, h: 0.95,
+        fontSize: 22, bold: true, color: WHITE, margin: 0, isTextBox: true,
       });
       s.addText(p.desc, {
-        x: x + 0.2, y: 4.2, w: 2.6, h: 0.9,
-        fontSize: 14, color: ICE, margin: 0, isTextBox: true,
+        x: x + 0.2, y: 4.15, w: 2.6, h: 1.1,
+        fontSize: 20, color: ICE, margin: 0, isTextBox: true,
       });
     });
     const texts = ["Four parts", ...parts.flatMap((p) => [p.num, p.title, p.desc])];
-    wordLog.push({ n: 2, words: countWords(texts), title: "Agenda" });
-    addFooter(s, 2, TOTAL);
+    wordLog.push({ n: 3, words: countWords(texts), title: "Agenda" });
+    addFooter(s, 3, TOTAL);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 3 — Part 1 divider + BBG data
+  // SLIDE 4 — Part 1 divider + BBG data
   // ═══════════════════════════════════════════════════════════════════════════
   {
     const s = pres.addSlide({ sectionTitle: "1. Data" });
@@ -229,26 +286,30 @@ async function main() {
       x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: WHITE },
     });
     sectionChip(s, "01 · Data");
-    s.addText("Bloomberg inputs we use", {
+    s.addText("Bloomberg functions we pulled", {
       x: 0.5, y: 0.75, w: 12, h: 0.5,
       fontSize: 28, bold: true, color: NAVY, margin: 0, isTextBox: true,
     });
+    s.addText("As-of 2026-11-20 · listed option-embedded ETF universe", {
+      x: 0.5, y: 1.25, w: 12.3, h: 0.35,
+      fontSize: 20, color: MUTED, margin: 0, isTextBox: true,
+    });
 
     const items = [
-      { t: "Universe & AUM", d: "ETF_List.csv · strategy notes" },
-      { t: "Option book", d: "Terms + IV_MID · 407 legs" },
-      { t: "Underlying market", d: "Spots, yields · as-of 2026-11-20" },
-      { t: "Holdings (BQL)", d: "holdings/<TICKER>.csv positions" },
-      { t: "Vol surfaces", d: "vols_v2 OVDV: SPX NDX SPY QQQ RTY" },
-      { t: "Chain IV freeze", d: "Listed contracts · workbook snapshot" },
+      { t: "BQL / HLDR", d: "Fund option positions & signed contracts" },
+      { t: "DES / FLDS", d: "Strike, expiry, CP, multiplier, ID" },
+      { t: "IVOL_MID", d: "BQL ivol(mid) on listed legs" },
+      { t: "OVDV", d: "Smile grid: SPX NDX SPY QQQ RTY" },
+      { t: "PX_LAST", d: "Underlying spots on valuation date" },
+      { t: "DVD_YIELD", d: "Dividend yields (+ SPY/QQQ proxies)" },
     ];
     items.forEach((it, i) => {
       const col = i % 3;
       const row = Math.floor(i / 3);
       const x = 0.5 + col * 4.2;
-      const y = 1.6 + row * 2.3;
+      const y = 1.8 + row * 2.35;
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-        x, y, w: 3.95, h: 2.0,
+        x, y, w: 3.95, h: 2.1,
         fill: { color: ICE },
         rectRadius: 0.08,
       });
@@ -259,25 +320,29 @@ async function main() {
       });
       s.addText(String(i + 1), {
         x: x + 0.2, y: y + 0.35, w: 0.55, h: 0.55,
-        fontSize: 16, bold: true, color: WHITE, align: "center", valign: "middle",
+        fontSize: 20, bold: true, color: WHITE, align: "center", valign: "middle",
         margin: 0, isTextBox: true,
       });
       s.addText(it.t, {
-        x: x + 0.95, y: y + 0.35, w: 2.75, h: 0.45,
-        fontSize: 16, bold: true, color: NAVY, margin: 0, isTextBox: true,
+        x: x + 0.95, y: y + 0.3, w: 2.75, h: 0.55,
+        fontSize: 22, bold: true, color: NAVY, margin: 0, isTextBox: true,
       });
       s.addText(it.d, {
-        x: x + 0.95, y: y + 0.9, w: 2.75, h: 0.7,
-        fontSize: 13, color: MUTED, margin: 0, isTextBox: true,
+        x: x + 0.95, y: y + 0.95, w: 2.75, h: 0.85,
+        fontSize: 20, color: MUTED, margin: 0, isTextBox: true,
       });
     });
-    const texts = ["Bloomberg inputs we use", ...items.flatMap((i) => [i.t, i.d])];
-    wordLog.push({ n: 3, words: countWords(texts), title: "BBG data" });
-    addFooter(s, 3, TOTAL);
+    const texts = [
+      "Bloomberg functions we pulled",
+      "As-of 2026-11-20 · listed option-embedded ETF universe",
+      ...items.flatMap((i) => [i.t, i.d]),
+    ];
+    wordLog.push({ n: 4, words: countWords(texts), title: "BBG data" });
+    addFooter(s, 4, TOTAL);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 4 — Missing & inferred
+  // SLIDE 5 — Missing & inferred
   // ═══════════════════════════════════════════════════════════════════════════
   {
     const s = pres.addSlide({ sectionTitle: "1. Data" });
@@ -285,16 +350,16 @@ async function main() {
       x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: WHITE },
     });
     sectionChip(s, "01 · Data");
-    s.addText("Gaps → prospectus inference", {
+    s.addText("Where BBG is blank → how we fill", {
       x: 0.5, y: 0.75, w: 12, h: 0.5,
       fontSize: 28, bold: true, color: NAVY, margin: 0, isTextBox: true,
     });
 
     // Flow diagram
     const stages = [
-      { label: "BBG missing\nlisted options", fill: CORAL },
-      { label: "Prospectus\nrules → legs", fill: STEEL },
-      { label: "Price off\nindex OVDV", fill: TEAL },
+      { label: "HLDR / IVOL\nblank or opaque", fill: CORAL },
+      { label: "Prospectus /\nissuer look-through", fill: STEEL },
+      { label: "Price legs\noff OVDV", fill: TEAL },
     ];
     stages.forEach((st, i) => {
       const x = 0.5 + i * 4.2;
@@ -305,7 +370,7 @@ async function main() {
       });
       s.addText(st.label, {
         x, y: 1.55, w: 3.6, h: 1.15,
-        fontSize: 16, bold: true, color: WHITE, align: "center", valign: "middle",
+        fontSize: 20, bold: true, color: WHITE, align: "center", valign: "middle",
         margin: 0, isTextBox: true,
       });
       if (i < 2) {
@@ -320,19 +385,20 @@ async function main() {
       [
         [
           { text: "Fund", options: { bold: true, color: WHITE, fill: { color: NAVY } } },
-          { text: "Why BBG fails", options: { bold: true, color: WHITE, fill: { color: NAVY } } },
-          { text: "Inference", options: { bold: true, color: WHITE, fill: { color: NAVY } } },
+          { text: "BBG gap", options: { bold: true, color: WHITE, fill: { color: NAVY } } },
+          { text: "Fill method", options: { bold: true, color: WHITE, fill: { color: NAVY } } },
         ],
-        ["JEPI / JEPQ", "ELN sleeve, not HLDR options", "SPX / NDX call overlays"],
-        ["BUFR / BUFD", "Buffer FoF · no look-through", "SPY FLEX collar proxy"],
-        ["ACYN", "Autocallable barrier swaps", "SPX/NDX/RTY put proxy"],
+        ["JEPI / JEPQ", "ELN not in HLDR Options", "Infer calls · SPX/NDX OVDV"],
+        ["BUFR / BUFD", "FoF — no option HLDR", "Issuer look-through · SPY OVDV"],
+        ["ACYN", "Swaps, not listed opts", "Proxy puts · SPX/NDX/RTY OVDV"],
+        ["FLEX blanks", "IVOL_MID often empty", "Interpolate SPY/QQQ OVDV"],
       ],
       {
-        x: 0.5, y: 3.15, w: 12.3, h: 3.2,
-        colW: [2.4, 5.2, 4.7],
+        x: 0.5, y: 3.05, w: 12.3, h: 3.5,
+        colW: [2.4, 4.8, 5.1],
         border: [{ pt: 0 }, { pt: 0 }, { pt: 0 }, { pt: 0 }],
         fontFace: "Calibri",
-        fontSize: 14,
+        fontSize: 20,
         color: NAVY,
         align: "left",
         valign: "middle",
@@ -341,19 +407,20 @@ async function main() {
     );
 
     const texts = [
-      "Gaps → prospectus inference",
-      "BBG missing listed options", "Prospectus rules → legs", "Price off index OVDV",
-      "Fund", "Why BBG fails", "Inference",
-      "JEPI / JEPQ", "ELN sleeve, not HLDR options", "SPX / NDX call overlays",
-      "BUFR / BUFD", "Buffer FoF · no look-through", "SPY FLEX collar proxy",
-      "ACYN", "Autocallable barrier swaps", "SPX/NDX/RTY put proxy",
+      "Where BBG is blank → how we fill",
+      "HLDR / IVOL blank or opaque", "Prospectus / issuer look-through", "Price legs off OVDV",
+      "Fund", "BBG gap", "Fill method",
+      "JEPI / JEPQ", "ELN not in HLDR Options", "Infer calls · SPX/NDX OVDV",
+      "BUFR / BUFD", "FoF — no option HLDR", "Issuer look-through · SPY OVDV",
+      "ACYN", "Swaps, not listed opts", "Proxy puts · SPX/NDX/RTY OVDV",
+      "FLEX blanks", "IVOL_MID often empty", "Interpolate SPY/QQQ OVDV",
     ];
-    wordLog.push({ n: 4, words: countWords(texts), title: "Inference" });
-    addFooter(s, 4, TOTAL);
+    wordLog.push({ n: 5, words: countWords(texts), title: "Inference" });
+    addFooter(s, 5, TOTAL);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 5 — MM framing + KPIs
+  // SLIDE 6 — MM framing + KPIs
   // ═══════════════════════════════════════════════════════════════════════════
   {
     const s = pres.addSlide({ sectionTitle: "2. Snapshot" });
@@ -366,56 +433,146 @@ async function main() {
       fontSize: 28, bold: true, color: NAVY, margin: 0, isTextBox: true,
     });
     s.addText("mm_* = −ETF · fund holdings (not OI) · upper-bound street inventory", {
-      x: 0.5, y: 1.25, w: 12.3, h: 0.35,
-      fontSize: 14, color: MUTED, margin: 0, isTextBox: true,
+      x: 0.5, y: 1.25, w: 12.3, h: 0.4,
+      fontSize: 20, color: MUTED, margin: 0, isTextBox: true,
     });
 
-    kpiCard(s, 0.5, 1.9, 3.0, 1.4, "$1.58B", "$γ / 1% spot", NAVY);
-    kpiCard(s, 3.7, 1.9, 3.0, 1.4, "$71M", "$ν / vol-pt", TEAL);
-    kpiCard(s, 6.9, 1.9, 3.0, 1.4, "$281M", "$vanna / vol-pt", STEEL);
-    kpiCard(s, 10.1, 1.9, 3.0, 1.4, "122", "inferred legs", CORAL);
+    // Three headline Greeks — evenly spaced
+    kpiCard(s, 0.5, 1.85, 4.0, 1.55, "$1.58B", "$γ / 1% spot", NAVY);
+    kpiCard(s, 4.65, 1.85, 4.0, 1.55, "$71M", "$ν / vol-pt", TEAL);
+    kpiCard(s, 8.8, 1.85, 4.0, 1.55, "$281M", "$vanna / 1%×vol-pt", STEEL);
 
-    s.addText("407 legs · SPX/NDX/SPY/QQQ/RTY surfaces · MM long γ/ν ⇒ funds mostly short vol", {
-      x: 0.5, y: 3.6, w: 12.3, h: 0.4,
-      fontSize: 15, color: NAVY, margin: 0, isTextBox: true,
-    });
-
-    // Mini meaning boxes
+    // Meaning of each figure above (aligned columns)
     const meanings = [
-      { t: "$γ / 1%", d: "Δδ after 1% spot → futures hedge" },
-      { t: "$ν / vol-pt", d: "P&L per +1 vol → warehouse / shed" },
-      { t: "$vanna", d: "Spot × vol cross on inventory" },
+      {
+        fill: NAVY,
+        t: "What $1.58B means",
+        d: "After a 1% spot move, ~$1.58B of delta appears — re-hedge with ES / NQ / shares.",
+      },
+      {
+        fill: TEAL,
+        t: "What $71M means",
+        d: "Book P&L moves ~$71M per +1 vol point — vol the desk must shed or warehouse.",
+      },
+      {
+        fill: STEEL,
+        t: "What $281M means",
+        d: "Spot×vol cross: how $ν changes when spot moves (and $δ when vol moves).",
+      },
     ];
     meanings.forEach((m, i) => {
-      const x = 0.5 + i * 4.2;
+      const x = 0.5 + i * 4.15;
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-        x, y: 4.4, w: 4.0, h: 1.9,
+        x, y: 3.7, w: 4.0, h: 2.9,
         fill: { color: ICE },
         rectRadius: 0.08,
       });
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+        x: x + 0.25, y: 3.95, w: 0.35, h: 0.35,
+        fill: { color: m.fill },
+        rectRadius: 0.06,
+      });
       s.addText(m.t, {
-        x: x + 0.2, y: 4.7, w: 3.6, h: 0.4,
-        fontSize: 18, bold: true, color: TEAL, margin: 0, isTextBox: true,
+        x: x + 0.75, y: 3.9, w: 3.0, h: 0.45,
+        fontSize: 20, bold: true, color: NAVY, margin: 0, isTextBox: true,
       });
       s.addText(m.d, {
-        x: x + 0.2, y: 5.3, w: 3.6, h: 0.7,
-        fontSize: 15, color: NAVY, margin: 0, isTextBox: true,
+        x: x + 0.25, y: 4.55, w: 3.5, h: 1.8,
+        fontSize: 20, color: MUTED, margin: 0, isTextBox: true,
       });
     });
 
     const texts = [
       "MM inventory (short fund overlay)",
       "mm_* = −ETF · fund holdings (not OI) · upper-bound street inventory",
-      "$1.58B", "$γ / 1% spot", "$71M", "$ν / vol-pt", "$281M", "$vanna / vol-pt", "122", "inferred legs",
-      "407 legs · SPX/NDX/SPY/QQQ/RTY surfaces · MM long γ/ν ⇒ funds mostly short vol",
+      "$1.58B", "$γ / 1% spot", "$71M", "$ν / vol-pt", "$281M", "$vanna / 1%×vol-pt",
       ...meanings.flatMap((m) => [m.t, m.d]),
     ];
-    wordLog.push({ n: 5, words: countWords(texts), title: "KPIs" });
-    addFooter(s, 5, TOTAL);
+    wordLog.push({ n: 6, words: countWords(texts), title: "KPIs" });
+    addFooter(s, 6, TOTAL);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 6 — Gamma by bucket / family
+  // SLIDE 7 — Shock assumptions + sticky-delta (notebook)
+  // ═══════════════════════════════════════════════════════════════════════════
+  {
+    const s = pres.addSlide({ sectionTitle: "3. Sensitivity" });
+    s.addShape(pres.shapes.RECTANGLE, {
+      x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: WHITE },
+    });
+    sectionChip(s, "03 · Sensitivity");
+    s.addText("Shock assumptions & sticky-Δ", {
+      x: 0.5, y: 0.72, w: 12.3, h: 0.4,
+      fontSize: 26, bold: true, color: NAVY, margin: 0, isTextBox: true,
+    });
+
+    const knobs = [
+      { t: "Spot", d: "±20% · 41 pts (~1%)" },
+      { t: "Vol", d: "−2 → +10 pts · 13 steps" },
+      { t: "Smile", d: "sticky-delta (slides w/ K/S)" },
+      { t: "Crash", d: "spot −20% · vol +10" },
+    ];
+    knobs.forEach((k, i) => {
+      const x = 0.5 + i * 3.2;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+        x, y: 1.2, w: 3.05, h: 1.15,
+        fill: { color: i === 3 ? CORAL : NAVY },
+        rectRadius: 0.08,
+      });
+      s.addText(k.t, {
+        x: x + 0.15, y: 1.28, w: 2.75, h: 0.35,
+        fontSize: 20, bold: true, color: GOLD, margin: 0, isTextBox: true,
+      });
+      s.addText(k.d, {
+        x: x + 0.15, y: 1.68, w: 2.75, h: 0.52,
+        fontSize: 20, color: WHITE, margin: 0, isTextBox: true,
+      });
+    });
+
+    s.addImage({
+      path: path.join(__dirname, "_pptx_assets", "sticky_delta.png"),
+      x: 0.45, y: 2.55, w: 12.4, h: 4.5,
+    });
+
+    const texts = [
+      "Shock assumptions & sticky-Δ",
+      ...knobs.flatMap((k) => [k.t, k.d]),
+    ];
+    wordLog.push({ n: 7, words: countWords(texts), title: "Assumptions" });
+    addFooter(s, 7, TOTAL);
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // SLIDE 8 — Correlated shock scatter (notebook)
+  // ═══════════════════════════════════════════════════════════════════════════
+  {
+    const s = pres.addSlide({ sectionTitle: "3. Sensitivity" });
+    s.addShape(pres.shapes.RECTANGLE, {
+      x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: WHITE },
+    });
+    sectionChip(s, "03 · Sensitivity");
+    s.addText("Correlated shocks — simulated (NDX, SPX) cloud", {
+      x: 0.5, y: 0.75, w: 12.3, h: 0.4,
+      fontSize: 26, bold: true, color: NAVY, margin: 0, isTextBox: true,
+    });
+    s.addImage({
+      path: path.join(__dirname, "_pptx_assets", "corr_scatter.png"),
+      x: 0.9, y: 1.3, w: 11.5, h: 5.35,
+    });
+    s.addText("ρ≈0.85 · shock_SPX = b·shock_NDX + η · trunc-normal η · bounds ±20%", {
+      x: 0.5, y: 6.75, w: 12.3, h: 0.35,
+      fontSize: 20, color: MUTED, margin: 0, isTextBox: true,
+    });
+    const texts = [
+      "Correlated shocks — simulated (NDX, SPX) cloud",
+      "ρ≈0.85 · shock_SPX = b·shock_NDX + η · trunc-normal η · bounds ±20%",
+    ];
+    wordLog.push({ n: 8, words: countWords(texts), title: "Corr scatter" });
+    addFooter(s, 8, TOTAL);
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // SLIDE 9 — Gamma by bucket / family (notebook figure)
   // ═══════════════════════════════════════════════════════════════════════════
   {
     const s = pres.addSlide({ sectionTitle: "2. Snapshot" });
@@ -424,81 +581,20 @@ async function main() {
     });
     sectionChip(s, "02 · Snapshot");
     s.addText("Where $γ lives", {
-      x: 0.5, y: 0.75, w: 8, h: 0.45,
+      x: 0.5, y: 0.75, w: 12, h: 0.45,
       fontSize: 28, bold: true, color: NAVY, margin: 0, isTextBox: true,
     });
-
-    // Top gamma buckets (MM, $M)
-    s.addChart(pres.charts.BAR, [
-      {
-        name: "MM $γ / 1% ($M)",
-        labels: ["ELN income", "Index covered call", "Index option income", "Buffer FoF", "Active option income"],
-        values: [898, 405, 176, 135, 43],
-      },
-    ], {
-      x: 0.4, y: 1.35, w: 7.8, h: 5.5,
-      barGrouping: "clustered",
-      showValue: true,
-      dataLabelPosition: "outEnd",
-      dataLabelFontSize: 11,
-      dataLabelColor: NAVY,
-      dataLabelFontFace: "+mn-lt",
-      chartColors: [TEAL],
-      showLegend: false,
-      showTitle: true,
-      title: "Top buckets — MM $γ ($M)",
-      titleFontSize: 14,
-      titleColor: NAVY,
-      titleFontFace: "+mn-lt",
-      catAxisLabelColor: MUTED,
-      valAxisLabelColor: MUTED,
-      catAxisLabelFontSize: 11,
-      valAxisLabelFontSize: 11,
-      catAxisLabelFontFace: "+mn-lt",
-      valAxisLabelFontFace: "+mn-lt",
-      valGridLine: { color: "D0D7DE", size: 0.5 },
-      catGridLine: { style: "none" },
-      chartArea: { border: { pt: 0 } },
+    s.addImage({
+      path: path.join(__dirname, "_pptx_assets", "mm_gamma_by_bucket_family.png"),
+      x: 0.35, y: 1.35, w: 12.6, h: 5.5,
     });
-
-    // Family pie-ish as stacked cards
-    s.addText("By index family", {
-      x: 8.6, y: 1.4, w: 4.2, h: 0.35,
-      fontSize: 16, bold: true, color: NAVY, margin: 0, isTextBox: true,
-    });
-    const fams = [
-      { n: "SPX", g: "$853M γ", v: "$51M ν", fill: NAVY },
-      { n: "NDX", g: "$699M γ", v: "$20M ν", fill: TEAL },
-      { n: "OTHER", g: "$27M γ", v: "$0.5M ν", fill: STEEL },
-    ];
-    fams.forEach((f, i) => {
-      const y = 1.95 + i * 1.45;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-        x: 8.6, y, w: 4.2, h: 1.3,
-        fill: { color: f.fill },
-        rectRadius: 0.08,
-      });
-      s.addText(f.n, {
-        x: 8.85, y: y + 0.2, w: 3.7, h: 0.35,
-        fontSize: 18, bold: true, color: WHITE, margin: 0, isTextBox: true,
-      });
-      s.addText(`${f.g}   ·   ${f.v}`, {
-        x: 8.85, y: y + 0.65, w: 3.7, h: 0.35,
-        fontSize: 14, color: ICE, margin: 0, isTextBox: true,
-      });
-    });
-
-    const texts = [
-      "Where $γ lives", "Top buckets — MM $γ ($M)",
-      "ELN income", "Index covered call", "Index option income", "Buffer FoF", "Active option income",
-      "By index family", "SPX", "$853M γ", "$51M ν", "NDX", "$699M γ", "$20M ν", "OTHER", "$27M γ", "$0.5M ν",
-    ];
-    wordLog.push({ n: 6, words: countWords(texts), title: "Gamma" });
-    addFooter(s, 6, TOTAL);
+    const texts = ["Where $γ lives"];
+    wordLog.push({ n: 9, words: countWords(texts), title: "Gamma" });
+    addFooter(s, 9, TOTAL);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 7 — Vega + hedges
+  // SLIDE 10 — Vega by bucket / family (notebook figure)
   // ═══════════════════════════════════════════════════════════════════════════
   {
     const s = pres.addSlide({ sectionTitle: "2. Snapshot" });
@@ -506,78 +602,21 @@ async function main() {
       x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: WHITE },
     });
     sectionChip(s, "02 · Snapshot");
-    s.addText("$ν inventory & re-hedge sizing", {
+    s.addText("Where $ν lives", {
       x: 0.5, y: 0.75, w: 12, h: 0.45,
       fontSize: 28, bold: true, color: NAVY, margin: 0, isTextBox: true,
     });
-
-    s.addChart(pres.charts.BAR, [
-      {
-        name: "MM $ν / vol-pt ($M)",
-        labels: ["Buffer FoF", "ELN income", "Index covered call", "Deep-buffer FoF", "Autocallable"],
-        values: [34.9, 15.5, 11.4, 4.7, 3.8],
-      },
-    ], {
-      x: 0.4, y: 1.35, w: 7.6, h: 5.5,
-      barGrouping: "clustered",
-      showValue: true,
-      dataLabelPosition: "outEnd",
-      dataLabelFontSize: 11,
-      dataLabelColor: NAVY,
-      dataLabelFontFace: "+mn-lt",
-      chartColors: [STEEL],
-      showLegend: false,
-      showTitle: true,
-      title: "Top buckets — MM $ν ($M / vol-pt)",
-      titleFontSize: 14,
-      titleColor: NAVY,
-      titleFontFace: "+mn-lt",
-      catAxisLabelColor: MUTED,
-      valAxisLabelColor: MUTED,
-      catAxisLabelFontSize: 11,
-      valAxisLabelFontSize: 11,
-      catAxisLabelFontFace: "+mn-lt",
-      valAxisLabelFontFace: "+mn-lt",
-      valGridLine: { color: "D0D7DE", size: 0.5 },
-      catGridLine: { style: "none" },
-      chartArea: { border: { pt: 0 } },
+    s.addImage({
+      path: path.join(__dirname, "_pptx_assets", "mm_vega_by_bucket_family.png"),
+      x: 0.35, y: 1.35, w: 12.6, h: 5.5,
     });
-
-    // Hedge callouts
-    const hedges = [
-      { v: "134k", l: "SPX-family contracts / 1%" },
-      { v: "34k", l: "NDX-family contracts / 1%" },
-      { v: "$71M", l: "total $ν to shed / vol-pt" },
-    ];
-    hedges.forEach((h, i) => {
-      const y = 1.5 + i * 1.7;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-        x: 8.4, y, w: 4.4, h: 1.5,
-        fill: { color: i === 2 ? CORAL : NAVY },
-        rectRadius: 0.1,
-      });
-      s.addText(h.v, {
-        x: 8.6, y: y + 0.25, w: 4.0, h: 0.55,
-        fontSize: 32, bold: true, color: WHITE, margin: 0, isTextBox: true,
-      });
-      s.addText(h.l, {
-        x: 8.6, y: y + 0.85, w: 4.0, h: 0.4,
-        fontSize: 13, color: ICE, margin: 0, isTextBox: true,
-      });
-    });
-
-    const texts = [
-      "$ν inventory & re-hedge sizing",
-      "Top buckets — MM $ν ($M / vol-pt)",
-      "Buffer FoF", "ELN income", "Index covered call", "Deep-buffer FoF", "Autocallable",
-      ...hedges.flatMap((h) => [h.v, h.l]),
-    ];
-    wordLog.push({ n: 7, words: countWords(texts), title: "Vega hedges" });
-    addFooter(s, 7, TOTAL);
+    const texts = ["Where $ν lives"];
+    wordLog.push({ n: 10, words: countWords(texts), title: "Vega" });
+    addFooter(s, 10, TOTAL);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 8 — Scenario framework
+  // SLIDE 11 — Scenario framework
   // ═══════════════════════════════════════════════════════════════════════════
   {
     const s = pres.addSlide({ sectionTitle: "3. Sensitivity" });
@@ -592,8 +631,8 @@ async function main() {
 
     // Modes row
     s.addText("Spot modes", {
-      x: 0.5, y: 1.4, w: 12, h: 0.3,
-      fontSize: 14, bold: true, color: MUTED, margin: 0, isTextBox: true,
+      x: 0.5, y: 1.35, w: 12, h: 0.35,
+      fontSize: 20, bold: true, color: MUTED, margin: 0, isTextBox: true,
     });
     const modes = [
       { t: "Parallel", d: "Same % on SPX & NDX" },
@@ -608,19 +647,19 @@ async function main() {
         rectRadius: 0.1,
       });
       s.addText(m.t, {
-        x: x + 0.2, y: 2.05, w: 3.6, h: 0.45,
-        fontSize: 20, bold: true, color: GOLD, margin: 0, isTextBox: true,
+        x: x + 0.2, y: 2.0, w: 3.6, h: 0.5,
+        fontSize: 24, bold: true, color: GOLD, margin: 0, isTextBox: true,
       });
       s.addText(m.d, {
-        x: x + 0.2, y: 2.6, w: 3.6, h: 0.55,
-        fontSize: 15, color: WHITE, margin: 0, isTextBox: true,
+        x: x + 0.2, y: 2.55, w: 3.6, h: 0.65,
+        fontSize: 20, color: WHITE, margin: 0, isTextBox: true,
       });
     });
 
     // Lenses
     s.addText("Greek lenses (sticky-delta smile)", {
-      x: 0.5, y: 3.85, w: 12, h: 0.3,
-      fontSize: 14, bold: true, color: MUTED, margin: 0, isTextBox: true,
+      x: 0.5, y: 3.8, w: 12, h: 0.35,
+      fontSize: 20, bold: true, color: MUTED, margin: 0, isTextBox: true,
     });
     const lenses = [
       { t: "Zomma / vomma", d: "Hold spot · bump vol (−2 → +10 pts)\n∂γ/∂σ and ∂ν/∂σ on inventory" },
@@ -634,12 +673,12 @@ async function main() {
         rectRadius: 0.1,
       });
       s.addText(L.t, {
-        x: x + 0.25, y: 4.55, w: 5.6, h: 0.4,
-        fontSize: 18, bold: true, color: TEAL, margin: 0, isTextBox: true,
+        x: x + 0.25, y: 4.5, w: 5.6, h: 0.45,
+        fontSize: 22, bold: true, color: TEAL, margin: 0, isTextBox: true,
       });
       s.addText(L.d, {
-        x: x + 0.25, y: 5.1, w: 5.6, h: 1.1,
-        fontSize: 14, color: NAVY, margin: 0, isTextBox: true,
+        x: x + 0.25, y: 5.05, w: 5.6, h: 1.2,
+        fontSize: 20, color: NAVY, margin: 0, isTextBox: true,
       });
     });
 
@@ -649,281 +688,89 @@ async function main() {
       "Greek lenses (sticky-delta smile)",
       ...lenses.flatMap((L) => [L.t, L.d]),
     ];
-    wordLog.push({ n: 8, words: countWords(texts), title: "Framework" });
-    addFooter(s, 8, TOTAL);
-  }
-
-  // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 9 — Parallel results
-  // ═══════════════════════════════════════════════════════════════════════════
-  {
-    const s = pres.addSlide({ sectionTitle: "3. Sensitivity" });
-    s.addShape(pres.shapes.RECTANGLE, {
-      x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: WHITE },
-    });
-    sectionChip(s, "03 · Sensitivity");
-    s.addText("Parallel: inventory vs spot", {
-      x: 0.5, y: 0.75, w: 12, h: 0.45,
-      fontSize: 28, bold: true, color: NAVY, margin: 0, isTextBox: true,
-    });
-
-    // Spot ladder gamma ($B) and vega ($M) at key points
-    const spots = ["-20%", "-10%", "0%", "+10%", "+20%"];
-    const gammaB = [0.37, 0.66, 1.58, 2.08, 2.35]; // approx from notebook
-    const vegaM = [33.4, 42.0, 71.3, 90.5, 99.0]; // approximate from ladder
-
-    s.addChart(pres.charts.LINE, [
-      {
-        name: "MM $γ ($B)",
-        labels: spots,
-        values: gammaB,
-      },
-      {
-        name: "MM $ν ($M ÷ 50)",
-        labels: spots,
-        values: vegaM.map((v) => v / 50),
-      },
-    ], {
-      x: 0.3, y: 1.3, w: 8.2, h: 5.6,
-      showLegend: true,
-      legendPos: "b",
-      chartColors: [TEAL, CORAL],
-      lineDataSymbol: "circle",
-      lineDataSymbolSize: 10,
-      showTitle: true,
-      title: "Parallel sticky-delta ladder (vol = 0)",
-      titleFontSize: 14,
-      titleColor: NAVY,
-      titleFontFace: "+mn-lt",
-      catAxisLabelColor: MUTED,
-      valAxisLabelColor: MUTED,
-      catAxisLabelFontSize: 12,
-      valAxisLabelFontSize: 11,
-      catAxisLabelFontFace: "+mn-lt",
-      valAxisLabelFontFace: "+mn-lt",
-      legendFontFace: "+mn-lt",
-      legendFontSize: 12,
-      legendColor: NAVY,
-      valGridLine: { color: "D0D7DE", size: 0.5 },
-      catGridLine: { style: "none" },
-      chartArea: { border: { pt: 0 } },
-    });
-
-    const notes = [
-      { t: "At −20%", d: "$γ ≈ $0.37B\n$ν ≈ $33M" },
-      { t: "Base", d: "$γ ≈ $1.58B\n$ν ≈ $71M" },
-      { t: "At +20%", d: "$γ ≈ $2.4B\n$ν ≈ $99M" },
-    ];
-    notes.forEach((n, i) => {
-      const y = 1.5 + i * 1.7;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-        x: 8.8, y, w: 4.0, h: 1.5,
-        fill: { color: i === 1 ? TEAL : ICE },
-        rectRadius: 0.08,
-      });
-      s.addText(n.t, {
-        x: 9.0, y: y + 0.2, w: 3.6, h: 0.35,
-        fontSize: 15, bold: true, color: i === 1 ? WHITE : NAVY, margin: 0, isTextBox: true,
-      });
-      s.addText(n.d, {
-        x: 9.0, y: y + 0.6, w: 3.6, h: 0.7,
-        fontSize: 14, color: i === 1 ? ICE : MUTED, margin: 0, isTextBox: true,
-      });
-    });
-
-    const texts = [
-      "Parallel: inventory vs spot",
-      "Parallel sticky-delta ladder (vol = 0)",
-      "MM $γ ($B)", "MM $ν ($M ÷ 50)",
-      ...spots,
-      ...notes.flatMap((n) => [n.t, n.d]),
-    ];
-    wordLog.push({ n: 9, words: countWords(texts), title: "Parallel" });
-    addFooter(s, 9, TOTAL);
-  }
-
-  // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 10 — Single-index vs parallel
-  // ═══════════════════════════════════════════════════════════════════════════
-  {
-    const s = pres.addSlide({ sectionTitle: "3. Sensitivity" });
-    s.addShape(pres.shapes.RECTANGLE, {
-      x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: WHITE },
-    });
-    sectionChip(s, "03 · Sensitivity");
-    s.addText("Single-index vs parallel", {
-      x: 0.5, y: 0.75, w: 12, h: 0.45,
-      fontSize: 28, bold: true, color: NAVY, margin: 0, isTextBox: true,
-    });
-
-    // Comparison chart: gamma at -20%, 0, +20% for three modes
-    s.addChart(pres.charts.BAR, [
-      {
-        name: "SPX-only",
-        labels: ["Spot −20%", "Base 0%", "Spot +20%"],
-        values: [1.05, 1.58, 2.05],
-      },
-      {
-        name: "NDX-only",
-        labels: ["Spot −20%", "Base 0%", "Spot +20%"],
-        values: [0.90, 1.58, 1.95],
-      },
-      {
-        name: "Parallel",
-        labels: ["Spot −20%", "Base 0%", "Spot +20%"],
-        values: [0.37, 1.58, 2.35],
-      },
-    ], {
-      x: 0.3, y: 1.3, w: 8.0, h: 5.5,
-      barGrouping: "clustered",
-      chartColors: [STEEL, TEAL, CORAL],
-      showLegend: true,
-      legendPos: "b",
-      showTitle: true,
-      title: "MM $γ ($B) by mode",
-      titleFontSize: 14,
-      titleColor: NAVY,
-      titleFontFace: "+mn-lt",
-      catAxisLabelColor: MUTED,
-      valAxisLabelColor: MUTED,
-      catAxisLabelFontSize: 12,
-      valAxisLabelFontSize: 11,
-      catAxisLabelFontFace: "+mn-lt",
-      valAxisLabelFontFace: "+mn-lt",
-      legendFontFace: "+mn-lt",
-      legendFontSize: 12,
-      legendColor: NAVY,
-      valGridLine: { color: "D0D7DE", size: 0.5 },
-      catGridLine: { style: "none" },
-      chartArea: { border: { pt: 0 } },
-    });
-
-    const bullets = [
-      { t: "Ranking", d: "SPX-only ≈ parallel > NDX-only on smile-path" },
-      { t: "Why", d: "SPX/SPY hold most of the risk inventory" },
-      { t: "Use", d: "One-index dump ≠ market-wide rehedge" },
-    ];
-    bullets.forEach((b, i) => {
-      const y = 1.5 + i * 1.7;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-        x: 8.6, y, w: 4.2, h: 1.5,
-        fill: { color: ICE },
-        rectRadius: 0.08,
-      });
-      s.addText(b.t, {
-        x: 8.85, y: y + 0.25, w: 3.7, h: 0.35,
-        fontSize: 16, bold: true, color: TEAL, margin: 0, isTextBox: true,
-      });
-      s.addText(b.d, {
-        x: 8.85, y: y + 0.7, w: 3.7, h: 0.55,
-        fontSize: 14, color: NAVY, margin: 0, isTextBox: true,
-      });
-    });
-
-    const texts = [
-      "Single-index vs parallel",
-      "MM $γ ($B) by mode",
-      "SPX-only", "NDX-only", "Parallel",
-      "Spot −20%", "Base 0%", "Spot +20%",
-      ...bullets.flatMap((b) => [b.t, b.d]),
-    ];
-    wordLog.push({ n: 10, words: countWords(texts), title: "Single-index" });
-    addFooter(s, 10, TOTAL);
-  }
-
-  // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 11 — Correlated + crash
-  // ═══════════════════════════════════════════════════════════════════════════
-  {
-    const s = pres.addSlide({ sectionTitle: "3. Sensitivity" });
-    s.addShape(pres.shapes.RECTANGLE, {
-      x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: WHITE },
-    });
-    sectionChip(s, "03 · Sensitivity");
-    s.addText("Correlated path & crash stress", {
-      x: 0.5, y: 0.75, w: 12, h: 0.45,
-      fontSize: 28, bold: true, color: NAVY, margin: 0, isTextBox: true,
-    });
-
-    // Left: corr model
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-      x: 0.5, y: 1.4, w: 6.0, h: 5.3,
-      fill: { color: NAVY },
-      rectRadius: 0.1,
-    });
-    s.addText("Correlated (ACYN)", {
-      x: 0.8, y: 1.7, w: 5.4, h: 0.4,
-      fontSize: 20, bold: true, color: GOLD, margin: 0, isTextBox: true,
-    });
-    s.addText("shock_SPX = b · shock_NDX + η\nρ = 0.85 · MC N = 800", {
-      x: 0.8, y: 2.3, w: 5.4, h: 0.9,
-      fontSize: 15, color: ICE, margin: 0, isTextBox: true,
-    });
-    s.addText("MC band around det path; risk is bivariate (SPX & NDX).", {
-      x: 0.8, y: 3.5, w: 5.4, h: 0.9,
-      fontSize: 15, color: WHITE, margin: 0, isTextBox: true,
-    });
-    s.addText("SPX −20% → mean NDX ≈ −5.5%\nγ MC mean ≈ $21M (ACYN sleeve)", {
-      x: 0.8, y: 4.7, w: 5.4, h: 1.2,
-      fontSize: 14, color: TEAL, margin: 0, isTextBox: true,
-    });
-
-    // Right: crash
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-      x: 6.8, y: 1.4, w: 6.0, h: 5.3,
-      fill: { color: CORAL },
-      rectRadius: 0.1,
-    });
-    s.addText("Crash stress", {
-      x: 7.1, y: 1.7, w: 5.4, h: 0.4,
-      fontSize: 20, bold: true, color: WHITE, margin: 0, isTextBox: true,
-    });
-    s.addText("Spot −20%  ·  vol +10%\n(index overlays)", {
-      x: 7.1, y: 2.3, w: 5.4, h: 0.8,
-      fontSize: 16, color: ICE, margin: 0, isTextBox: true,
-    });
-    s.addText("$γ → $354M", {
-      x: 7.1, y: 3.3, w: 5.4, h: 0.45,
-      fontSize: 28, bold: true, color: WHITE, margin: 0, isTextBox: true,
-    });
-    s.addText("Δ −$1.20B vs base", {
-      x: 7.1, y: 3.8, w: 5.4, h: 0.35,
-      fontSize: 15, color: ICE, margin: 0, isTextBox: true,
-    });
-    s.addText("$ν → $46M", {
-      x: 7.1, y: 4.4, w: 5.4, h: 0.45,
-      fontSize: 28, bold: true, color: WHITE, margin: 0, isTextBox: true,
-    });
-    s.addText("Δ −$25M / vol-pt", {
-      x: 7.1, y: 4.9, w: 5.4, h: 0.35,
-      fontSize: 15, color: ICE, margin: 0, isTextBox: true,
-    });
-    s.addText("Desk re-hedges new $γ; sheds / warehouses new $ν.", {
-      x: 7.1, y: 5.6, w: 5.4, h: 0.7,
-      fontSize: 14, color: WHITE, margin: 0, isTextBox: true,
-    });
-
-    const texts = [
-      "Correlated path & crash stress",
-      "Correlated (ACYN)",
-      "shock_SPX = b · shock_NDX + η",
-      "ρ = 0.85 · MC N = 800",
-      "MC band around det path; risk is bivariate (SPX & NDX).",
-      "SPX −20% → mean NDX ≈ −5.5%",
-      "γ MC mean ≈ $21M (ACYN sleeve)",
-      "Crash stress",
-      "Spot −20%  ·  vol +10%",
-      "(index overlays)",
-      "$γ → $354M", "Δ −$1.20B vs base",
-      "$ν → $46M", "Δ −$25M / vol-pt",
-      "Desk re-hedges new $γ; sheds / warehouses new $ν.",
-    ];
-    wordLog.push({ n: 11, words: countWords(texts), title: "Corr crash" });
+    wordLog.push({ n: 11, words: countWords(texts), title: "Framework" });
     addFooter(s, 11, TOTAL);
   }
 
+  // Helper: scenario slide with one full-width notebook figure
+  function scenarioPlotSlide(page, title, imgName, caption) {
+    const s = pres.addSlide({ sectionTitle: "3. Sensitivity" });
+    s.addShape(pres.shapes.RECTANGLE, {
+      x: 0, y: 0, w: 13.3, h: 7.5, fill: { color: WHITE },
+    });
+    sectionChip(s, "03 · Sensitivity");
+    s.addText(title, {
+      x: 0.5, y: 0.75, w: 12.3, h: 0.4,
+      fontSize: 26, bold: true, color: NAVY, margin: 0, isTextBox: true,
+    });
+    // Preserve ~2.76 aspect: w=12.4 → h≈4.5
+    s.addImage({
+      path: path.join(__dirname, "_pptx_assets", imgName),
+      x: 0.45, y: 1.25, w: 12.4, h: 4.5,
+    });
+    if (caption) {
+      s.addText(caption, {
+        x: 0.5, y: 5.95, w: 12.3, h: 0.85,
+        fontSize: 20, color: MUTED, margin: 0, isTextBox: true,
+      });
+    }
+    const texts = [title, caption || ""].filter(Boolean);
+    wordLog.push({ n: page, words: countWords(texts), title: title.slice(0, 24) });
+    addFooter(s, page, TOTAL);
+  }
+
+  // ── B1 Parallel (notebook cells 20, 23) ───────────────────────────────────
+  scenarioPlotSlide(
+    12,
+    "B1 Parallel — inventory vs vol",
+    "b1_vol.png",
+    "Zomma / vomma: hold spot at −20% / 0 / +20%; bump only vol (−2 → +10 pts)."
+  );
+  scenarioPlotSlide(
+    13,
+    "B1 Parallel — inventory vs spot",
+    "b1_spot.png",
+    "Vanna / speed / smile-path: sticky-delta ladder, same % shock on SPX & NDX."
+  );
+
+  // ── B2 Single-index (notebook cells 27, 29) ───────────────────────────────
+  scenarioPlotSlide(
+    14,
+    "B2 Single-index — inventory vs vol",
+    "b2_vol_1.png",
+    "Zomma / vomma under SPX-only vs NDX-only vs parallel at selloff / hump / rally."
+  );
+  scenarioPlotSlide(
+    15,
+    "B2 Single-index — inventory vs spot",
+    "b2_spot.png",
+    "SPX-only ≈ parallel > NDX-only — SPX/SPY dominate the inventory."
+  );
+
+  // ── B3 Correlated (notebook cells 37, 39; crash from appendix) ────────────────
+  scenarioPlotSlide(
+    16,
+    "B3 Correlated — inventory vs vol",
+    "b3_vol.png",
+    "Zomma / vomma at corr states (SPX shock + mean NDX); bump only vol."
+  );
+  scenarioPlotSlide(
+    17,
+    "B3 Correlated — inventory vs SPX shock",
+    "b3_spot_1.png",
+    "ρ≈0.85 MC p10–p90 band. Crash −20% spot / +10 vol → $γ $354M (Δ −$1.2B), $ν $46M."
+  );
+
+  // ── B4 Spot × vol 3D surface (from scenarios_v2 grid; not notebook) ───────
+  scenarioPlotSlide(
+    18,
+    "B4 Spot × vol — Δ inventory vs base (3D)",
+    "b4_spot_vol_surface_3d.png",
+    "Index overlays: Δ$γ ($B) / Δ$ν ($M) vs spot & vol. Crash (−20%, +10 vol) sits on the deep-blue corner."
+  );
+
   // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 12 — Conclusion
+  // SLIDE 19 — Conclusion
   // ═══════════════════════════════════════════════════════════════════════════
   {
     const s = pres.addSlide({ sectionTitle: "4. Conclusion" });
@@ -940,7 +787,7 @@ async function main() {
       {
         n: "1",
         t: "Data",
-        d: "BBG book + OVDV; 122 legs from prospectus for five opaque funds.",
+        d: "BQL/HLDR + IVOL + OVDV; opaque funds filled via prospectus + OVDV.",
       },
       {
         n: "2",
@@ -975,12 +822,12 @@ async function main() {
         rectRadius: 0.08,
       });
       s.addText(t.t, {
-        x: 1.75, y: y + 0.15, w: 2.0, h: 0.35,
-        fontSize: 16, bold: true, color: TEAL, margin: 0, isTextBox: true,
+        x: 1.75, y: y + 0.15, w: 2.0, h: 0.4,
+        fontSize: 20, bold: true, color: TEAL, margin: 0, isTextBox: true,
       });
       s.addText(t.d, {
-        x: 3.8, y: y + 0.2, w: 8.7, h: 0.75,
-        fontSize: 15, color: NAVY, margin: 0, isTextBox: true,
+        x: 3.8, y: y + 0.15, w: 8.7, h: 0.85,
+        fontSize: 20, color: NAVY, margin: 0, isTextBox: true,
       });
     });
 
@@ -988,12 +835,12 @@ async function main() {
       "Desk takeaways",
       ...takes.flatMap((t) => [t.n, t.t, t.d]),
     ];
-    wordLog.push({ n: 12, words: countWords(texts), title: "Conclusion" });
-    addFooter(s, 12, TOTAL);
+    wordLog.push({ n: 19, words: countWords(texts), title: "Conclusion" });
+    addFooter(s, 19, TOTAL);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // SLIDE 13 — Closing
+  // SLIDE 20 — Closing
   // ═══════════════════════════════════════════════════════════════════════════
   {
     const s = pres.addSlide({ sectionTitle: "4. Conclusion" });
@@ -1013,14 +860,14 @@ async function main() {
       fontSize: 44, bold: true, color: WHITE, margin: 0, isTextBox: true,
     });
     s.addText(texts[1], {
-      x: 0.8, y: 3.6, w: 11.5, h: 0.4,
-      fontSize: 16, color: ICE, margin: 0, isTextBox: true,
+      x: 0.8, y: 3.6, w: 11.5, h: 0.45,
+      fontSize: 20, color: ICE, margin: 0, isTextBox: true,
     });
     s.addText(texts[2], {
-      x: 0.8, y: 4.2, w: 11.5, h: 0.35,
-      fontSize: 14, color: TEAL, margin: 0, isTextBox: true,
+      x: 0.8, y: 4.2, w: 11.5, h: 0.4,
+      fontSize: 20, color: TEAL, margin: 0, isTextBox: true,
     });
-    wordLog.push({ n: 13, words: countWords(texts), title: "Close" });
+    wordLog.push({ n: 20, words: countWords(texts), title: "Close" });
   }
 
   await pres.writeFile({ fileName: OUT });
